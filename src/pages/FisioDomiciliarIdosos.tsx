@@ -15,6 +15,23 @@ const WHATSAPP = "https://wa.link/32p5y9";
 const SERIF = { fontFamily: "'Source Serif 4', Georgia, serif" };
 const BTN_CLARO = "inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-white text-[#1F4E5F] text-lg font-bold hover:bg-[#E3EBE4] transition-colors focus:outline-none focus:ring-4 focus:ring-[#CFDDE2]";
 
+/* Ajustes do menu e dos botões fixos SÓ nesta página (somem ao sair dela) */
+const ESTILO_DA_PAGINA = `
+  /* logo da pélvica escondido; nome em azul petróleo */
+  header a[href="/"] img { display: none !important; }
+  header a[href="/"] span { margin-left: 0 !important; }
+  header.bg-white a[href="/"] span { color: #1F4E5F !important; }
+  /* item "Fisio Idosos" ativo: vinho (detalhe pequeno) */
+  header nav a[href="/fisioterapia-idoso"] { color: #7A2E3A !important; font-weight: 700; text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+  header.bg-transparent nav.hidden a[href="/fisioterapia-idoso"] { color: #FFFFFF !important; }
+  header.bg-white nav a:hover { color: #1F4E5F !important; }
+  /* botão "Agende agora": azul petróleo */
+  header a[href*="wa.link"] { background: #1F4E5F !important; color: #FFFFFF !important; }
+  header.bg-transparent > div > div > div > a[href*="wa.link"] { background: #FFFFFF !important; color: #1F4E5F !important; }
+  /* botão flutuante "Comece com uma avaliação" (da pélvica) escondido */
+  a.fixed.bottom-5 { display: none !important; }
+`;
+
 const Titulo = ({ children, centro = false }) => (
   <h2 style={SERIF} className={`text-3xl md:text-4xl font-bold text-[#1F4E5F] leading-tight mb-4 ${centro ? "text-center" : ""}`}>{children}</h2>
 );
@@ -57,13 +74,6 @@ const Sinal = ({ icon: Icon, children }) => (
 );
 
 export default function FisioDomiciliarIdosos() {
-  // Esconde o botão flutuante de avaliação da pélvica nesta página
-  useEffect(() => {
-    const botaoFlutuante = document.querySelector("#botao-avaliacao-flutuante");
-    if (botaoFlutuante) botaoFlutuante.style.display = "none";
-    return () => { if (botaoFlutuante) botaoFlutuante.style.display = ""; };
-  }, []);
-
   // Carrega as fontes da identidade só nesta página
   useEffect(() => {
     const id = "fontes-idosos";
@@ -78,6 +88,7 @@ export default function FisioDomiciliarIdosos() {
 
   return (
     <div className="bg-[#F7F3EC] text-[#1E2A30]" style={{ fontFamily: "'Atkinson Hyperlegible', system-ui, sans-serif" }}>
+      <style>{ESTILO_DA_PAGINA}</style>
 
       {/* 1. TOPO: texto + foto em arco */}
       <section className="bg-[#1F4E5F] text-white pt-32 pb-16 md:pb-24">
@@ -86,7 +97,7 @@ export default function FisioDomiciliarIdosos() {
             <p className="text-sm font-bold tracking-[0.12em] uppercase text-[#CFDDE2] mb-4">Cambuí e Sousas · Campinas</p>
             <h1 style={SERIF} className="text-4xl md:text-6xl font-bold leading-[1.05] mb-6">Fisioterapia no conforto de casa</h1>
             <p className="text-xl leading-relaxed text-white mb-8 max-w-xl">
-              Atendimento domiciliar para idosos, com avaliação completa e um plano feito para a rotina e a casa do seu pai ou da sua mãe.
+              Atendimento domiciliar para idosos, com avaliação completa e um plano feito para a sua rotina e a sua casa, ou de quem você cuida.
             </p>
             <div className="flex flex-wrap gap-4 items-center">
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_CLARO}>
@@ -99,9 +110,10 @@ export default function FisioDomiciliarIdosos() {
           <div className="relative mx-auto w-full max-w-sm">
             <div className="absolute -bottom-4 -right-4 w-full h-full rounded-t-full rounded-b-3xl bg-[#5E7D69]" aria-hidden="true"></div>
             <img
-              src={profileImg}
+              src="/jessica-idosos.jpg"
               alt="Jéssica Godoi, fisioterapeuta"
-              className="relative w-full aspect-[4/5] object-cover rounded-t-full rounded-b-3xl"
+              className="relative w-full aspect-[4/5] object-cover object-top rounded-t-full rounded-b-3xl"
+              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = profileImg; }}
             />
           </div>
         </div>
@@ -131,7 +143,7 @@ export default function FisioDomiciliarIdosos() {
       {/* 3. PARA QUEM É */}
       <section className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20">
         <Titulo centro>Para quem é indicado?</Titulo>
-        <p className="text-lg text-center text-[#4A5A62] max-w-2xl mx-auto mb-10">Para idosos que querem continuar ativos e seguros dentro de casa.</p>
+        <p className="text-lg text-center text-[#4A5A62] max-w-2xl mx-auto mb-10">Para quem quer continuar ativo e seguro dentro de casa.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <Indicacao icon={Accessibility}>Dificuldade para andar, levantar ou manter o equilíbrio</Indicacao>
           <Indicacao icon={AlertTriangle}>Histórico de quedas ou medo de cair</Indicacao>
@@ -187,7 +199,7 @@ export default function FisioDomiciliarIdosos() {
           <div className="lg:col-span-2">
             <Titulo>Sinais de alerta: quando procurar fisioterapia?</Titulo>
             <p className="text-lg leading-relaxed text-[#4A5A62]">
-              Perceber esses sinais cedo e procurar ajuda faz diferença para manter a independência e a qualidade de vida do seu familiar.
+              Percebeu algum desses sinais em você ou em alguém da família? Procurar ajuda cedo faz diferença para manter a independência e a qualidade de vida.
             </p>
           </div>
           <ul className="lg:col-span-3 grid sm:grid-cols-2 gap-x-8">
@@ -239,8 +251,8 @@ export default function FisioDomiciliarIdosos() {
       {/* 8. CHAMADA FINAL */}
       <section className="bg-[#1F4E5F] text-white">
         <div className="max-w-3xl mx-auto px-4 md:px-6 py-16 md:py-20 text-center">
-          <h2 style={SERIF} className="text-3xl md:text-4xl font-bold leading-tight mb-4">Vamos conversar sobre o seu familiar?</h2>
-          <p className="text-xl leading-relaxed text-[#E3EBE4] mb-8">Me conte o que está acontecendo e eu explico como posso ajudar.</p>
+          <h2 style={SERIF} className="text-3xl md:text-4xl font-bold leading-tight mb-4">Vamos conversar?</h2>
+          <p className="text-xl leading-relaxed text-[#E3EBE4] mb-8">Me conte o que está acontecendo, com você ou com alguém da sua família, e eu explico como posso ajudar.</p>
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_CLARO}>
             <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp
           </a>
