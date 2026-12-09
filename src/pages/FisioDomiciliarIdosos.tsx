@@ -1,29 +1,59 @@
 import React, { useEffect } from "react";
 import profileImg from '../assets/profile.webp';
 import confortoLarImg from '../assets/fisioterapia-idoso-1.webp';
-import { Home, UserCheck, ShieldCheck, Activity, ThumbsUp, Users, ClipboardList, Target, Footprints, Lightbulb, Repeat, AlertTriangle, Accessibility, Stethoscope, Clock, FileWarning, Wind, HeartPulse, MapPin, MessageCircle } from 'lucide-react';
+import { Home, ShieldCheck, Activity, Users, ClipboardList, Footprints, Lightbulb, Repeat, AlertTriangle, Accessibility, Stethoscope, Clock, FileWarning, Wind, HeartPulse, MapPin, MessageCircle, Check, UserCheck } from 'lucide-react';
 
 /*
   Identidade visual – Fisioterapia Domiciliar para Idosos
   petróleo #1F4E5F (principal) · sálvia #5E7D69 (ícones) · sálvia clara #E3EBE4 (fundos)
   creme #F7F3EC (fundo) · grafite #1E2A30 (texto) · vinho #7A2E3A (SÓ detalhes pequenos)
   Títulos: Source Serif 4 · Texto: Atkinson Hyperlegible (mín. 18px)
+  Motivo gráfico: arco (porta de casa) – cantos superiores bem arredondados nas fotos
 */
 
 const WHATSAPP = "https://wa.link/32p5y9";
 const SERIF = { fontFamily: "'Source Serif 4', Georgia, serif" };
+const BTN_CLARO = "inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-white text-[#1F4E5F] text-lg font-bold hover:bg-[#E3EBE4] transition-colors focus:outline-none focus:ring-4 focus:ring-[#CFDDE2]";
 
-const ListItemWithIcon = ({ icon: Icon, text, boldText }) => (
-  <li className="flex items-start gap-3">
-    <Icon className="flex-shrink-0 h-6 w-6 mt-0.5 text-[#5E7D69]" aria-hidden="true" />
-    <span>{boldText && <strong className="text-[#1F4E5F]">{boldText}:</strong>} {text}</span>
+const Titulo = ({ children, centro = false }) => (
+  <h2 style={SERIF} className={`text-3xl md:text-4xl font-bold text-[#1F4E5F] leading-tight mb-4 ${centro ? "text-center" : ""}`}>{children}</h2>
+);
+
+const Indicacao = ({ icon: Icon, children }) => (
+  <div className="bg-white rounded-2xl p-6 border border-[#D9D2C5] flex flex-col gap-4">
+    <span className="flex items-center justify-center h-12 w-12 rounded-full bg-[#E3EBE4]">
+      <Icon className="h-6 w-6 text-[#5E7D69]" aria-hidden="true" />
+    </span>
+    <p className="text-lg leading-relaxed">{children}</p>
+  </div>
+);
+
+const Beneficio = ({ icon: Icon, titulo, children }) => (
+  <li className="flex gap-4">
+    <Icon className="flex-shrink-0 h-7 w-7 mt-0.5 text-[#5E7D69]" aria-hidden="true" />
+    <div>
+      <p className="font-bold text-[#1F4E5F] text-lg">{titulo}</p>
+      <p className="text-lg leading-relaxed">{children}</p>
+    </div>
   </li>
 );
 
-const SectionTitle = ({ children }) => (
-  <div className="mb-6">
-    <h2 style={SERIF} className="text-3xl font-bold text-[#1F4E5F] leading-tight">{children}</h2>
-  </div>
+const Passo = ({ numero, icon: Icon, titulo, children }) => (
+  <li className="relative bg-white rounded-2xl p-6 border border-[#D9D2C5]">
+    <div className="flex items-center gap-3 mb-3">
+      <span style={SERIF} className="flex items-center justify-center h-11 w-11 rounded-full bg-[#1F4E5F] text-white text-xl font-bold">{numero}</span>
+      <Icon className="h-6 w-6 text-[#5E7D69]" aria-hidden="true" />
+    </div>
+    <p className="font-bold text-[#1F4E5F] text-lg mb-1">{titulo}</p>
+    <p className="text-lg leading-relaxed">{children}</p>
+  </li>
+);
+
+const Sinal = ({ icon: Icon, children }) => (
+  <li className="flex items-start gap-3 py-3 border-b border-[#E3EBE4] last:border-b-0">
+    <Icon className="flex-shrink-0 h-6 w-6 mt-0.5 text-[#5E7D69]" aria-hidden="true" />
+    <span className="text-lg leading-relaxed">{children}</span>
+  </li>
 );
 
 export default function FisioDomiciliarIdosos() {
@@ -47,163 +77,175 @@ export default function FisioDomiciliarIdosos() {
   }, []);
 
   return (
-    <div
-      className="bg-[#F7F3EC] text-[#1E2A30] text-lg leading-relaxed"
-      style={{ fontFamily: "'Atkinson Hyperlegible', system-ui, sans-serif" }}
-    >
-      {/* Topo */}
-      <section className="pt-32 pb-16 bg-[#1F4E5F] text-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-center">
+    <div className="bg-[#F7F3EC] text-[#1E2A30]" style={{ fontFamily: "'Atkinson Hyperlegible', system-ui, sans-serif" }}>
+
+      {/* 1. TOPO: texto + foto em arco */}
+      <section className="bg-[#1F4E5F] text-white pt-32 pb-16 md:pb-24">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
             <p className="text-sm font-bold tracking-[0.12em] uppercase text-[#CFDDE2] mb-4">Cambuí e Sousas · Campinas</p>
-            <h1 style={SERIF} className="text-4xl md:text-5xl font-bold mb-6 leading-tight">Fisioterapia Domiciliar para Idosos</h1>
-            <p className="text-xl text-white leading-relaxed mb-8">
-              Mais segurança e autonomia para quem você ama, no conforto de casa.
+            <h1 style={SERIF} className="text-4xl md:text-6xl font-bold leading-[1.05] mb-6">Fisioterapia no conforto de casa</h1>
+            <p className="text-xl leading-relaxed text-white mb-8 max-w-xl">
+              Atendimento domiciliar para idosos, com avaliação completa e um plano feito para a rotina e a casa do seu pai ou da sua mãe.
             </p>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-white text-[#1F4E5F] text-lg font-bold hover:bg-[#E3EBE4] focus:outline-none focus:ring-4 focus:ring-[#CFDDE2]"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp
-            </a>
+            <div className="flex flex-wrap gap-4 items-center">
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_CLARO}>
+                <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp
+              </a>
+              <a href="#como-funciona" className="text-lg font-bold underline underline-offset-4 text-white hover:text-[#CFDDE2]">Como funciona</a>
+            </div>
+            <p className="mt-10 text-base text-[#CFDDE2]">Jéssica Godoi · Fisioterapeuta · CREFITO-3/368575-F</p>
+          </div>
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -bottom-4 -right-4 w-full h-full rounded-t-full rounded-b-3xl bg-[#5E7D69]" aria-hidden="true"></div>
+            <img
+              src={profileImg}
+              alt="Jéssica Godoi, fisioterapeuta"
+              className="relative w-full aspect-[4/5] object-cover rounded-t-full rounded-b-3xl"
+            />
           </div>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
-        {/* Coluna de texto */}
-        <div className="md:col-span-2">
-          <p className="text-xl mb-12 text-center md:text-left">
-            Atendimento de fisioterapia em domicílio para idosos, com avaliação completa e um plano feito para a rotina e a casa de cada pessoa.
-          </p>
-
-          {/* Para quem é indicado */}
-          <div className="bg-[#E3EBE4] rounded-2xl p-6 md:p-8 mb-12">
-            <SectionTitle>Para quem é indicado?</SectionTitle>
-            <ul className="space-y-4">
-              <ListItemWithIcon icon={Accessibility} text="Idosos com dificuldade para andar, levantar ou manter o equilíbrio" />
-              <ListItemWithIcon icon={AlertTriangle} text="Histórico de quedas ou medo de cair" />
-              <ListItemWithIcon icon={Stethoscope} text="Dores ou limitações nas atividades do dia a dia" />
-              <ListItemWithIcon icon={Activity} text="Perda de força depois de uma internação, cirurgia ou período acamado" />
-            </ul>
-          </div>
-
-          {/* Por que é importante */}
-          <div className="mb-12">
-            <SectionTitle>Por que é importante?</SectionTitle>
-            <p>
-              Com o envelhecimento, é comum perder força, equilíbrio e agilidade. A fisioterapia domiciliar ajuda a prevenir quedas, melhorar a mobilidade e manter o idoso mais independente dentro da própria casa, com toda a atenção que ele merece.
-            </p>
-          </div>
-
-          {/* Benefícios */}
-          <div className="mb-12">
-            <SectionTitle>Os benefícios do atendimento em casa</SectionTitle>
-            <div className="md:flex md:gap-8 items-start">
-              <ul className="md:w-2/3 space-y-5">
-                <ListItemWithIcon icon={Home} boldText="Conforto e segurança" text="Tratamento no ambiente conhecido, sem o desgaste e os riscos do deslocamento." />
-                <ListItemWithIcon icon={UserCheck} boldText="Atendimento individual" text="Atenção total a uma pessoa, com plano de tratamento próprio." />
-                <ListItemWithIcon icon={ShieldCheck} boldText="Prevenção de quedas" text="Exercícios de força e equilíbrio pensados para os cômodos e móveis da casa." />
-                <ListItemWithIcon icon={Activity} boldText="Reabilitação após internação ou cirurgia" text="Retomada gradual dos movimentos e da rotina, no ritmo de cada um." />
-                <ListItemWithIcon icon={ThumbsUp} boldText="Mais constância" text="Sem precisar sair de casa, fica mais fácil manter o tratamento." />
-                <ListItemWithIcon icon={Users} boldText="Família por perto" text="Quem cuida acompanha as sessões e aprende como ajudar no dia a dia." />
-              </ul>
-              <figure className="md:w-1/3 mt-8 md:mt-0">
-                <img
-                  src={confortoLarImg}
-                  alt="Fisioterapeuta atendendo idoso em casa"
-                  className="rounded-2xl w-full h-auto object-cover"
-                />
-                <figcaption className="text-base text-[#4A5A62] mt-3 text-center">Fisioterapia no conforto e na segurança do lar.</figcaption>
-              </figure>
+      {/* 2. FAIXA DE CONFIANÇA */}
+      <section className="bg-white border-b border-[#D9D2C5]">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 grid sm:grid-cols-3 gap-6">
+          {[
+            { icon: Home, t: "Vou até a sua casa", d: "Sem deslocamento para o idoso" },
+            { icon: ClipboardList, t: "Avaliação completa", d: "Plano individual desde a 1ª visita" },
+            { icon: MapPin, t: "Cambuí e Sousas", d: "Campinas" },
+          ].map(({ icon: Icon, t, d }) => (
+            <div key={t} className="flex items-center gap-4">
+              <span className="flex items-center justify-center h-12 w-12 rounded-full bg-[#E3EBE4] flex-shrink-0">
+                <Icon className="h-6 w-6 text-[#5E7D69]" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-bold text-[#1F4E5F] text-lg leading-snug">{t}</p>
+                <p className="text-base text-[#4A5A62]">{d}</p>
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          {/* Como funciona */}
-          <div className="mb-12">
-            <SectionTitle>Como funciona o atendimento?</SectionTitle>
-            <p className="mb-6">Cada sessão é planejada para a necessidade de cada pessoa, seguindo estes passos:</p>
-            <ol className="space-y-5">
-              <ListItemWithIcon icon={ClipboardList} boldText="Avaliação completa" text="Na primeira visita, converso com o paciente e a família, avalio mobilidade, força e equilíbrio e entendo as principais queixas e objetivos." />
-              <ListItemWithIcon icon={Target} boldText="Plano individual" text="Com base na avaliação, montamos juntos um plano com metas realistas para o dia a dia." />
-              <ListItemWithIcon icon={Footprints} boldText="Exercícios terapêuticos" text="Fortalecimento, alongamento, equilíbrio, coordenação e treino de marcha." />
-              <ListItemWithIcon icon={Lightbulb} boldText="Orientações para a casa" text="Sugestões de adaptações simples para mais segurança e independência." />
-              <ListItemWithIcon icon={Repeat} boldText="Reavaliação contínua" text="Acompanho a evolução de perto e ajusto o plano sempre que necessário." />
-            </ol>
-            <p className="mt-8 bg-white rounded-2xl p-5 border border-[#D9D2C5]">
-              As sessões duram cerca de <strong className="text-[#1F4E5F]">50 minutos a 1 hora</strong>, sempre respeitando o ritmo e a disposição do paciente.
+      {/* 3. PARA QUEM É */}
+      <section className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20">
+        <Titulo centro>Para quem é indicado?</Titulo>
+        <p className="text-lg text-center text-[#4A5A62] max-w-2xl mx-auto mb-10">Para idosos que querem continuar ativos e seguros dentro de casa.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Indicacao icon={Accessibility}>Dificuldade para andar, levantar ou manter o equilíbrio</Indicacao>
+          <Indicacao icon={AlertTriangle}>Histórico de quedas ou medo de cair</Indicacao>
+          <Indicacao icon={Stethoscope}>Dores ou limitações nas atividades do dia a dia</Indicacao>
+          <Indicacao icon={Activity}>Perda de força após internação, cirurgia ou tempo acamado</Indicacao>
+        </div>
+      </section>
+
+      {/* 4. POR QUE EM CASA */}
+      <section className="bg-[#E3EBE4]">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20 grid md:grid-cols-2 gap-12 items-center">
+          <img
+            src={confortoLarImg}
+            alt="Fisioterapeuta atendendo idoso em casa"
+            className="w-full max-w-md mx-auto aspect-[4/5] object-cover rounded-t-full rounded-b-3xl"
+          />
+          <div>
+            <Titulo>Por que fazer fisioterapia em casa?</Titulo>
+            <p className="text-lg leading-relaxed mb-8">
+              Com o envelhecimento, é comum perder força, equilíbrio e agilidade. Tratar em casa ajuda a prevenir quedas e a manter a independência justamente onde o idoso vive o dia a dia.
             </p>
-          </div>
-
-          {/* Sinais de alerta */}
-          <div className="bg-white rounded-2xl p-6 md:p-8 mb-12 border border-[#D9D2C5]">
-            <SectionTitle>Sinais de alerta: quando procurar fisioterapia?</SectionTitle>
-            <p className="mb-6">Fique atento a estes sinais no seu familiar idoso:</p>
-            <ul className="space-y-4">
-              <ListItemWithIcon icon={Accessibility} text="Dificuldade crescente para levantar da cama ou da cadeira." />
-              <ListItemWithIcon icon={Wind} text="Perda de equilíbrio frequente ou tontura ao caminhar." />
-              <ListItemWithIcon icon={AlertTriangle} text="Medo de cair, deixando de fazer atividades e saindo menos." />
-              <ListItemWithIcon icon={Stethoscope} text="Dores persistentes nas articulações, costas ou músculos." />
-              <ListItemWithIcon icon={Clock} text="Lentidão para tarefas simples do dia a dia." />
-              <ListItemWithIcon icon={FileWarning} text="Depois de uma queda, cirurgia, AVC ou período de imobilização." />
-              <ListItemWithIcon icon={Footprints} text="Passos mais curtos ou pés arrastando ao andar." />
-              <ListItemWithIcon icon={HeartPulse} text="Cansaço fácil em pequenas caminhadas ou tarefas de casa." />
+            <ul className="space-y-6">
+              <Beneficio icon={ShieldCheck} titulo="Segurança onde mais importa">Exercícios pensados para os cômodos, a escada e os móveis da própria casa.</Beneficio>
+              <Beneficio icon={UserCheck} titulo="Atenção individual">A sessão inteira dedicada a uma pessoa, no ritmo dela.</Beneficio>
+              <Beneficio icon={Home} titulo="Sem desgaste de deslocamento">Nada de trânsito, escadas de clínica ou espera.</Beneficio>
+              <Beneficio icon={Users} titulo="Família por perto">Quem cuida acompanha e aprende como ajudar no dia a dia.</Beneficio>
             </ul>
-            <p className="mt-6">Perceber esses sinais cedo e procurar ajuda faz diferença para manter a independência e a qualidade de vida.</p>
-          </div>
-
-          {/* Quem cuida */}
-          <div className="mb-12 text-center md:text-left">
-            <SectionTitle>Quem cuida?</SectionTitle>
-            <p>
-              Sou a Jéssica Godoi, fisioterapeuta pós-graduada em Saúde da Mulher pela Unicamp. Tenho experiência com idosos e faço atendimentos domiciliares com acolhimento, escuta e respeito ao tempo e às necessidades de cada pessoa.
-            </p>
-          </div>
-
-          {/* Região */}
-          <div className="mb-12 text-center md:text-left">
-            <SectionTitle>Onde atendo</SectionTitle>
-            <p className="text-xl font-bold flex items-center justify-center md:justify-start gap-3">
-              <MapPin className="h-7 w-7 text-[#5E7D69]" aria-hidden="true" /> Campinas: Cambuí e Sousas
-            </p>
-          </div>
-
-          {/* Chamada final */}
-          <div className="text-center mt-10 bg-[#1F4E5F] rounded-2xl p-8 md:p-10 text-white">
-            <h2 style={SERIF} className="text-3xl font-bold mb-4 leading-tight">Vamos conversar sobre o seu familiar?</h2>
-            <p className="text-lg mb-8 text-[#E3EBE4]">Me conte o que está acontecendo e eu explico como posso ajudar.</p>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-white text-[#1F4E5F] text-lg font-bold hover:bg-[#E3EBE4] focus:outline-none focus:ring-4 focus:ring-[#CFDDE2]"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp
-            </a>
           </div>
         </div>
+      </section>
 
-        {/* Coluna da foto */}
-        <aside className="space-y-6 md:sticky md:top-24">
-          <img
-            src={profileImg}
-            alt="Jéssica Godoi, fisioterapeuta"
-            className="object-cover w-full h-auto rounded-2xl"
-          />
-          <div className="bg-white p-6 rounded-2xl border border-[#D9D2C5]">
-            <p className="text-sm font-bold tracking-[0.1em] uppercase text-[#7A2E3A] mb-2">Fisioterapeuta</p>
-            <h3 style={SERIF} className="text-2xl font-bold text-[#1F4E5F] mb-1">Jéssica Godoi</h3>
-            <p className="text-base text-[#4A5A62] mb-4">CREFITO-3/368575-F</p>
-            <ul className="space-y-2 text-base">
-              <li><strong className="text-[#1F4E5F]">Formação:</strong> Pós-graduada em Saúde da Mulher (Unicamp)</li>
-              <li><strong className="text-[#1F4E5F]">Foco:</strong> Reabilitação e qualidade de vida para idosos</li>
-              <li><strong className="text-[#1F4E5F]">Abordagem:</strong> Humanizada, individual e em casa</li>
-            </ul>
+      {/* 5. COMO FUNCIONA */}
+      <section id="como-funciona" className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20 scroll-mt-24">
+        <Titulo centro>Como funciona o atendimento</Titulo>
+        <p className="text-lg text-center text-[#4A5A62] max-w-2xl mx-auto mb-10">Cada sessão é planejada para a necessidade de cada pessoa.</p>
+        <ol className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Passo numero="1" icon={ClipboardList} titulo="Avaliação completa">Converso com o paciente e a família, avalio mobilidade, força e equilíbrio e entendo os objetivos.</Passo>
+          <Passo numero="2" icon={UserCheck} titulo="Plano individual">Montamos juntos um plano com metas realistas para o dia a dia.</Passo>
+          <Passo numero="3" icon={Footprints} titulo="Exercícios terapêuticos">Fortalecimento, alongamento, equilíbrio, coordenação e treino de marcha.</Passo>
+          <Passo numero="4" icon={Lightbulb} titulo="Orientações para a casa">Adaptações simples para mais segurança e independência.</Passo>
+          <Passo numero="5" icon={Repeat} titulo="Reavaliação contínua">Acompanho a evolução de perto e ajusto o plano sempre que preciso.</Passo>
+          <li className="rounded-2xl p-6 bg-[#1F4E5F] text-white flex flex-col justify-center">
+            <Clock className="h-7 w-7 text-[#CFDDE2] mb-3" aria-hidden="true" />
+            <p style={SERIF} className="text-2xl font-bold mb-2">50 minutos a 1 hora</p>
+            <p className="text-lg leading-relaxed text-[#E3EBE4]">Duração de cada sessão, sempre respeitando o ritmo e a disposição do paciente.</p>
+          </li>
+        </ol>
+      </section>
+
+      {/* 6. SINAIS DE ALERTA */}
+      <section className="bg-white border-y border-[#D9D2C5]">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20 grid lg:grid-cols-5 gap-10">
+          <div className="lg:col-span-2">
+            <Titulo>Sinais de alerta: quando procurar fisioterapia?</Titulo>
+            <p className="text-lg leading-relaxed text-[#4A5A62]">
+              Perceber esses sinais cedo e procurar ajuda faz diferença para manter a independência e a qualidade de vida do seu familiar.
+            </p>
           </div>
-        </aside>
-      </div>
+          <ul className="lg:col-span-3 grid sm:grid-cols-2 gap-x-8">
+            <Sinal icon={Accessibility}>Dificuldade para levantar da cama ou da cadeira</Sinal>
+            <Sinal icon={Wind}>Perda de equilíbrio ou tontura ao caminhar</Sinal>
+            <Sinal icon={AlertTriangle}>Medo de cair e menos atividades</Sinal>
+            <Sinal icon={Stethoscope}>Dores persistentes nas articulações ou costas</Sinal>
+            <Sinal icon={Clock}>Lentidão em tarefas simples do dia a dia</Sinal>
+            <Sinal icon={FileWarning}>Depois de queda, cirurgia, AVC ou imobilização</Sinal>
+            <Sinal icon={Footprints}>Passos mais curtos ou pés arrastando</Sinal>
+            <Sinal icon={HeartPulse}>Cansaço fácil em pequenas caminhadas</Sinal>
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. QUEM CUIDA */}
+      <section className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20 grid md:grid-cols-5 gap-10 items-center">
+        <div className="md:col-span-3">
+          <p className="text-sm font-bold tracking-[0.12em] uppercase text-[#7A2E3A] mb-3">Quem cuida</p>
+          <h2 style={SERIF} className="text-3xl md:text-4xl font-bold text-[#1F4E5F] leading-tight">Jéssica Godoi</h2>
+          <div className="w-14 h-[3px] rounded bg-[#7A2E3A] my-5" aria-hidden="true"></div>
+          <p className="text-lg leading-relaxed mb-6">
+            Sou fisioterapeuta, pós-graduada em Saúde da Mulher pela Unicamp, e tenho experiência com idosos. Faço atendimentos domiciliares com acolhimento, escuta e respeito ao tempo e às necessidades de cada pessoa.
+          </p>
+          <ul className="space-y-3">
+            {["Atendimento humanizado e individual", "Plano de tratamento feito para a casa do paciente", "Família incluída no cuidado"].map((t) => (
+              <li key={t} className="flex items-center gap-3 text-lg">
+                <Check className="h-6 w-6 text-[#5E7D69] flex-shrink-0" aria-hidden="true" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-2 bg-white rounded-3xl p-8 border border-[#D9D2C5]">
+          <p className="text-base text-[#4A5A62] mb-1">Fisioterapeuta</p>
+          <p style={SERIF} className="text-2xl font-bold text-[#1F4E5F] mb-1">Jéssica Godoi</p>
+          <p className="text-base text-[#4A5A62] mb-6">CREFITO-3/368575-F</p>
+          <p className="font-bold text-[#1F4E5F] text-lg mb-3">Onde atendo</p>
+          <div className="flex flex-wrap gap-3">
+            {["Cambuí", "Sousas"].map((b) => (
+              <span key={b} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E3EBE4] text-[#1F4E5F] font-bold text-lg">
+                <MapPin className="h-5 w-5 text-[#5E7D69]" aria-hidden="true" /> {b}
+              </span>
+            ))}
+          </div>
+          <p className="text-base text-[#4A5A62] mt-3">Campinas – SP</p>
+        </div>
+      </section>
+
+      {/* 8. CHAMADA FINAL */}
+      <section className="bg-[#1F4E5F] text-white">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 py-16 md:py-20 text-center">
+          <h2 style={SERIF} className="text-3xl md:text-4xl font-bold leading-tight mb-4">Vamos conversar sobre o seu familiar?</h2>
+          <p className="text-xl leading-relaxed text-[#E3EBE4] mb-8">Me conte o que está acontecendo e eu explico como posso ajudar.</p>
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={BTN_CLARO}>
+            <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
