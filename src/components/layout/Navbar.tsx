@@ -37,18 +37,31 @@ const Navbar: React.FC = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
-  const fundo = domiciliar ? 'tex-veludo-oliva' : 'tex-veludo';
+  // Topo escuro (veludo) nessas páginas: no início o menu usa texto claro.
+  const topoEscuro = location.pathname.startsWith('/fisioterapia-pelvica') || location.pathname.startsWith('/fisioterapia-idoso');
+  const claro = topoEscuro && !isScrolled && !isMenuOpen;
+  const corTexto = claro ? 'text-aveia' : 'text-cafe';
+  const corLink = claro ? 'text-aveia/80 hover:text-aveia' : 'text-cafe-suave hover:text-cafe';
+  const corAtivo = claro ? 'text-aveia' : domiciliar ? 'text-oliva-musgo' : 'text-vinho';
+  const botao = claro
+    ? 'bg-aveia text-cafe hover:bg-papel'
+    : domiciliar
+      ? 'bg-oliva text-aveia hover:bg-oliva-musgo'
+      : 'bg-vinho text-aveia hover:bg-vinho-noite';
+  const solido = isScrolled || isMenuOpen;
 
   return (
-    <header className={`fixed inset-x-0 z-50 px-3 md:px-5 transition-all duration-500 ${isScrolled ? 'top-2' : 'top-3 md:top-5'}`}>
+    <header className={`fixed inset-x-0 z-50 px-3 md:px-5 transition-all duration-500 ${solido ? 'top-2' : 'top-2 md:top-4'}`}>
       <div
-        className={`mx-auto max-w-[1320px] rounded-[30px] ring-1 ring-aveia/15 ${fundo} text-aveia transition-shadow duration-500 ${
-          isScrolled ? 'shadow-[0_14px_36px_rgba(43,29,24,0.22)]' : 'shadow-[0_8px_24px_rgba(43,29,24,0.12)]'
+        className={`mx-auto max-w-[1320px] rounded-[26px] ${corTexto} transition-all duration-500 ${
+          solido
+            ? 'bg-azul-nevoa/85 backdrop-blur-md shadow-[0_10px_30px_rgba(47,74,94,0.14)] ring-1 ring-azul-sereno/50'
+            : 'bg-transparent'
         }`}
       >
         <div className="flex items-center justify-between gap-4 pl-4 pr-2 md:pl-6 py-2">
           <Link to="/" aria-label="Página inicial" className="shrink-0 min-h-[48px] flex items-center">
-            <Assinatura area={area} claro tamanho={38} />
+            <Assinatura area={area} claro={claro} tamanho={38} />
           </Link>
 
           <nav className="hidden xl:flex items-center gap-7" aria-label="Principal">
@@ -58,7 +71,7 @@ const Navbar: React.FC = () => {
                 to={link.path}
                 className={({ isActive }) =>
                   `text-[16px] font-bold whitespace-nowrap transition-colors ${
-                    isActive ? 'text-aveia underline decoration-1 underline-offset-[10px]' : 'text-aveia/75 hover:text-aveia'
+                    isActive ? `${corAtivo} underline decoration-1 underline-offset-[10px]` : corLink
                   }`
                 }
               >
@@ -71,12 +84,12 @@ const Navbar: React.FC = () => {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden xl:inline-flex items-center gap-3 rounded-full bg-aveia text-cafe font-bold pl-6 pr-2 min-h-[48px] hover:bg-papel transition-colors"
+            className={`hidden xl:inline-flex items-center gap-3 rounded-full font-bold pl-6 pr-2 min-h-[46px] transition-colors ${botao}`}
             onClick={() => captureWhatsApp('navbar_desktop')}
           >
             <TextoRola>Agendar consulta</TextoRola>
             <span
-              className={`w-9 h-9 rounded-full flex items-center justify-center text-aveia ${domiciliar ? 'bg-oliva' : 'bg-vinho'}`}
+              className={`w-9 h-9 rounded-full flex items-center justify-center ${claro ? 'bg-vinho text-aveia' : 'bg-aveia/15 text-aveia'}`}
               aria-hidden="true"
             >
               →
@@ -84,7 +97,7 @@ const Navbar: React.FC = () => {
           </a>
 
           <button
-            className="xl:hidden w-12 h-12 rounded-full flex items-center justify-center text-aveia hover:bg-aveia/10"
+            className={`xl:hidden w-12 h-12 rounded-full flex items-center justify-center ${claro ? 'text-aveia hover:bg-aveia/10' : 'text-vinho hover:bg-cafe/5'}`}
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={isMenuOpen}
@@ -95,11 +108,11 @@ const Navbar: React.FC = () => {
 
         {isMenuOpen && (
           <div className="xl:hidden px-3 pb-4 animate-fadeIn">
-            <nav className="flex flex-col border-t border-aveia/15 pt-3" aria-label="Menu">
+            <nav className="flex flex-col border-t border-azul-sereno/60 pt-3" aria-label="Menu">
               <NavLink
                 to="/"
                 end
-                className={({ isActive }) => `px-4 py-3 rounded-2xl text-lg font-bold ${isActive ? 'bg-aveia/10 text-aveia' : 'text-aveia/85'}`}
+                className={({ isActive }) => `px-4 py-3 rounded-2xl text-lg font-bold ${isActive ? 'bg-papel/70 text-vinho' : 'text-cafe'}`}
               >
                 Início
               </NavLink>
@@ -108,7 +121,7 @@ const Navbar: React.FC = () => {
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
-                    `px-4 py-3 rounded-2xl text-lg font-bold ${isActive ? 'bg-aveia/10 text-aveia' : 'text-aveia/85'}`
+                    `px-4 py-3 rounded-2xl text-lg font-bold ${isActive ? 'bg-papel/70 text-vinho' : 'text-cafe'}`
                   }
                 >
                   {link.name}
@@ -118,7 +131,7 @@ const Navbar: React.FC = () => {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center justify-center rounded-full bg-aveia text-cafe font-bold min-h-[52px] px-6"
+                className={`mt-3 inline-flex items-center justify-center rounded-full font-bold min-h-[52px] px-6 ${domiciliar ? 'bg-oliva text-aveia' : 'bg-vinho text-aveia'}`}
                 onClick={() => captureWhatsApp('navbar_mobile')}
               >
                 Agendar pelo WhatsApp
