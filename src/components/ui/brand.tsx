@@ -143,7 +143,7 @@ export const Assinatura: React.FC<{
       <Logo size={tamanho} className={corSimbolo} />
       <span className="flex flex-col leading-none">
         <span className={`font-serif font-semibold text-[22px] md:text-2xl ${corNome}`}>Jéssica Godoi</span>
-        <span className={`rotulo !text-[11px] !leading-4 mt-1 ${corArea}`}>{nomeDaArea[area]}</span>
+        <span className={`rotulo !text-[11px] !leading-4 !tracking-[0.06em] mt-1 ${corArea}`}>{nomeDaArea[area]}</span>
       </span>
     </span>
   );
