@@ -2,60 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-cafe text-lg leading-relaxed;
+    background-color: #F4EDE1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold text-cafe;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: #EAD6D3;
+    color: #3E0F17;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid #A9C1D4;
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
 }
 
-@font-face {
-  font-family: 'Merriweather';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+@layer components {
+  /* Texturas da marca */
+  .tex-linho {
+    background-color: #F4EDE1;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(94, 31, 40, .035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(95, 91, 51, .035) 0 1px, transparent 1px 3px);
+  }
+  .tex-veludo {
+    background: radial-gradient(120% 90% at 25% 15%, #7A2A35 0%, #5E1F28 45%, #3E0F17 100%);
+  }
+  .tex-veludo-oliva {
+    background: radial-gradient(120% 90% at 25% 15%, #76713F 0%, #5F5B33 45%, #3F3D22 100%);
+  }
+  .arco {
+    border-radius: 999px 999px 22px 22px;
+  }
+  .rotulo {
+    @apply font-sans font-bold uppercase text-[13px] leading-5;
+    letter-spacing: 0.3em;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Texto longo (artigos e páginas de serviço) */
+.prose {
+  @apply text-lg leading-[1.75] text-cafe;
 }
-
-body {
-  @apply font-sans text-gray-800;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  @apply font-serif;
-}
-
-.animation-delay-200 {
-  animation-delay: 200ms;
-}
-
-.animation-delay-400 {
-  animation-delay: 400ms;
-}
-
 .prose h2 {
-  @apply font-serif text-2xl font-bold text-gray-800 mt-8 mb-4;
+  @apply font-serif text-[28px] leading-tight font-semibold text-azul-profundo mt-12 mb-4;
 }
-
 .prose h3 {
-  @apply font-serif text-xl font-bold text-gray-800 mt-6 mb-3;
+  @apply font-serif text-[22px] leading-snug font-semibold text-cafe mt-8 mb-3;
 }
-
 .prose p {
-  @apply text-gray-600 mb-4 leading-relaxed;
+  @apply mb-5;
 }
-
 .prose ul {
-  @apply list-disc pl-5 mb-4;
+  @apply list-disc pl-6 mb-5;
 }
-
-.prose ul li {
-  @apply text-gray-600 mb-2;
+.prose ol {
+  @apply list-decimal pl-6 mb-5;
 }
-
+.prose li {
+  @apply mb-2;
+}
+.prose strong {
+  @apply font-bold text-cafe;
+}
 .prose a {
-  @apply text-terracota-600 hover:text-terracota-800 transition-colors;
+  @apply text-vinho underline decoration-vinho/30 underline-offset-4 hover:decoration-vinho transition-colors;
+}
+.prose blockquote {
+  @apply bg-azul-nevoa rounded-card px-6 py-5 my-6 text-cafe;
+}
+.prose-vinho h2 {
+  @apply text-vinho;
+}
+.prose-oliva h2 {
+  @apply text-oliva-musgo;
 }
