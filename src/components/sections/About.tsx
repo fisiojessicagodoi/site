@@ -1,70 +1,45 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { CheckCircle2 } from 'lucide-react';
-import SectionTitle from '../ui/SectionTitle';
-import Button from '../ui/Button';
-import profileImg from '../../assets/profile.jpg';
+import { Check } from 'lucide-react';
+import profileImg from '../../assets/jessica-perfil.jpg.webp';
+import { CREFITO, FotoArco, LinkTexto, TituloSecao } from '../ui/brand';
 
-const About: React.FC = () => {
-  const benefits = [
-    'Conhecimento especializado em reabilitação do assoalho pélvico',
-    'Protocolos de tratamento baseados em evidências',
-    'Planos de cuidado personalizados para suas necessidades únicas',
-    'Atualização contínua nas técnicas mais modernas',
-    'Ambiente de atendimento privado e confortável',
-    'Abordagem holística considerando sua saúde integral'
-  ];
+const destaques = [
+  'Graduada pela UFSCar e pós-graduada em Saúde da Mulher pelo CAISM-Unicamp',
+  'Pesquisa e estudos em saúde da mulher desde 2019, com publicações científicas',
+  'Avaliação e plano baseados nas diretrizes da ICS e da ABRAFISM',
+  'Atendimento particular, individual e sem pressa',
+];
 
-  return (
-    <section className="py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="order-2 lg:order-1">
-            <SectionTitle 
-              subtitle="Sobre mim"
-              title="Cuidado individual, ciência e acolhimento"
-              className="mb-8"
-            />
-            
-            <p className="text-gray-700 mb-10 leading-relaxed text-lg">
-              Atendimento acolhedor, individualizado e baseado em ciência.
-            </p>
-            
-            <ul className="text-gray-600 space-y-2 text-base mb-8">
-              <li>Dedicação à pesquisa e estudos em saúde da mulher desde 2019</li>
-              <li>Publicações científicas na área</li>
-              <li>Atendimento humanizado, particular e individualizado</li>
-            </ul>
-            
-            <Link to="/about">
-              <Button variant="primary" size="lg">
-                Saiba mais sobre mim
-              </Button>
-            </Link>
-          </div>
-          
-          <div className="order-1 lg:order-2 relative">
-            <div className="aspect-w-4 aspect-h-5 rounded-lg overflow-hidden shadow-xl">
-              <img 
-                src={profileImg} 
-                alt="Foto de perfil da Dra. Jéssica Godoi" 
-                className="object-cover w-full h-full rounded-lg"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-6 bg-terracota-600 text-white p-6 rounded-lg shadow-lg max-w-xs">
-              <p className="font-serif text-lg font-semibold mb-1">
-                Jéssica Godoi
-              </p>
-              <p className="text-sm text-terracota-100">
-                Fisioterapeuta pela Universidade Federal de São Carlos (UFSCar)
-                Especialização em Saúde da Mulher pelo CAISM-UNICAMP
-              </p>
-            </div>
-          </div>
+/** Bloco "Quem cuida" da página inicial. */
+const About: React.FC = () => (
+  <section className="py-14 md:py-24">
+    <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-16 items-center">
+      <div className="max-w-sm w-full mx-auto px-3">
+        <FotoArco src={profileImg} alt="Jéssica Godoi, fisioterapeuta" className="aspect-[4/5]" />
+      </div>
+      <div>
+        <TituloSecao rotulo="Quem cuida" titulo="Cuidado individual, ciência e acolhimento" />
+        <p className="text-lg text-cafe-suave mb-6 -mt-4">
+          Escuto com calma, explico cada passo e monto um plano que faz sentido para a sua vida. Seja no consultório ou na sua
+          casa, o cuidado é o mesmo: próximo, respeitoso e baseado em evidências.
+        </p>
+        <ul className="space-y-3 mb-8">
+          {destaques.map((d) => (
+            <li key={d} className="flex items-start gap-3">
+              <span className="mt-1 w-6 h-6 rounded-full bg-vinho text-aveia flex items-center justify-center shrink-0">
+                <Check size={15} aria-hidden="true" />
+              </span>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <LinkTexto to="/sobre" className="text-vinho">Mais sobre mim</LinkTexto>
+          <span className="text-[15px] text-cafe-suave">{CREFITO}</span>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;
