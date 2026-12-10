@@ -2,19 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Páginas principais -->
   <url><loc>https://fisiojessicagodoi.com.br/</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/about</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/services</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/blog</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/contact</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-pelvica</loc></url>
   <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-idoso</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/blog</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/sobre</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/contato</loc></url>
 
-  <!-- Serviços (src/pages/ServiceDetail.tsx) -->
-  <url><loc>https://fisiojessicagodoi.com.br/services/dor-pelvica</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/services/incontinencia</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/services/prolapso-pelvico</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/services/disfuncao-sexual</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/services/consultas-virtuais</loc></url>
-  <url><loc>https://fisiojessicagodoi.com.br/services/atendimento-domiciliar</loc></url>
+  <!-- Fisioterapia pélvica (src/pages/ServiceDetail.tsx) -->
+  <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-pelvica/dor-pelvica</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-pelvica/incontinencia</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-pelvica/prolapso-pelvico</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-pelvica/disfuncao-sexual</loc></url>
+  <url><loc>https://fisiojessicagodoi.com.br/fisioterapia-pelvica/atendimento-domiciliar</loc></url>
 
   <!-- Artigos (src/pages/ArticleDetail.tsx) -->
   <url><loc>https://fisiojessicagodoi.com.br/blog/treinamento-assoalho-pelvico</loc></url>
