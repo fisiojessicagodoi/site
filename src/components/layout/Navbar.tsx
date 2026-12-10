@@ -71,8 +71,12 @@ const Navbar: React.FC = () => {
           solido ? 'bg-azul-nevoa/85 backdrop-blur-md shadow-[0_10px_30px_rgba(47,74,94,0.14)] ring-1 ring-azul-sereno/50' : 'bg-transparent'
         }`}
       >
-        {/* Computador: links à esquerda, assinatura no centro, contato e botão à direita */}
-        <div className="hidden xl:grid grid-cols-[1fr_auto_1fr] items-center gap-6 pl-7 pr-2 py-2">
+        {/* Computador: assinatura à esquerda, links no centro, agendar à direita */}
+        <div className="hidden xl:grid grid-cols-[1fr_auto_1fr] items-center gap-6 pl-6 pr-2 py-2">
+          <Link to="/" aria-label="Página inicial" className="min-h-[48px] flex items-center justify-self-start">
+            <Assinatura area={area} claro={claro} tamanho={36} />
+          </Link>
+
           <nav className="flex items-center gap-9" aria-label="Principal">
             <NavLink to="/" end className={classeLink}>
               <TextoRola>Início</TextoRola>
@@ -122,16 +126,12 @@ const Navbar: React.FC = () => {
             <NavLink to="/blog" className={classeLink}>
               <TextoRola>Blog</TextoRola>
             </NavLink>
-          </nav>
-
-          <Link to="/" aria-label="Página inicial" className="min-h-[48px] flex items-center justify-center">
-            <Assinatura area={area} claro={claro} tamanho={36} />
-          </Link>
-
-          <div className="flex items-center justify-end gap-8">
             <NavLink to="/contato" className={classeLink}>
               <TextoRola>Contato</TextoRola>
             </NavLink>
+          </nav>
+
+          <div className="flex items-center justify-end">
             <a
               href={WHATSAPP_URL}
               target="_blank"
