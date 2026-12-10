@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
             <div className="lg:col-span-4 space-y-5">
               <Assinatura claro tamanho={52} />
               <p className="text-aveia/85 text-[17px] max-w-sm">
-                Fisioterapia pélvica no consultório e fisioterapia domiciliar para idosos, em Campinas.
+                Fisioterapia pélvica no consultório e fisioterapia geriátrica domiciliar, em Campinas.
               </p>
               <div className="flex gap-2">
                 {[
@@ -56,7 +56,7 @@ const Footer: React.FC = () => {
               <h3 className="font-serif text-xl text-aveia mb-4">Atendimentos</h3>
               <ul className="space-y-3 text-[17px]">
                 <li><Link to="/fisioterapia-pelvica" className={linkClasse}>Fisioterapia Pélvica</Link></li>
-                <li><Link to="/fisioterapia-idoso" className={linkClasse}>Fisioterapia Domiciliar para Idosos</Link></li>
+                <li><Link to="/fisioterapia-idoso" className={linkClasse}>Fisioterapia Geriátrica Domiciliar</Link></li>
                 <li><Link to="/blog" className={linkClasse}>Blog</Link></li>
                 <li><Link to="/sobre" className={linkClasse}>Sobre mim</Link></li>
                 <li><Link to="/contato" className={linkClasse}>Contato</Link></li>
@@ -84,7 +84,7 @@ const Footer: React.FC = () => {
                   <MapPin size={20} className="mt-1 shrink-0" aria-hidden="true" />
                   <span>
                     <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" className={linkClasse}>{ENDERECO}</a>
-                    <span className="block text-aveia/75 text-[16px] mt-1">Atendimento domiciliar no Cambuí e em Sousas</span>
+                    <span className="block text-aveia/75 text-[16px] mt-1">Fisioterapia geriátrica em casa no Cambuí e em Sousas</span>
                   </span>
                 </li>
                 <li className="flex items-start gap-3">

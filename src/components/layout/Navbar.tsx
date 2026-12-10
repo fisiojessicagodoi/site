@@ -6,7 +6,7 @@ import { Assinatura, WHATSAPP_URL, captureWhatsApp, classeBotao, useArea } from 
 const navLinks = [
   { name: 'Início', path: '/' },
   { name: 'Fisioterapia Pélvica', path: '/fisioterapia-pelvica' },
-  { name: 'Fisioterapia Domiciliar', path: '/fisioterapia-idoso' },
+  { name: 'Fisioterapia Geriátrica', path: '/fisioterapia-idoso' },
   { name: 'Blog', path: '/blog' },
   { name: 'Sobre', path: '/sobre' },
   { name: 'Contato', path: '/contato' },
