@@ -70,7 +70,7 @@ const Navbar: React.FC = () => {
                 key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `text-[16px] font-bold whitespace-nowrap transition-colors ${
+                  `text-[12.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors ${
                     isActive ? `${corAtivo} underline decoration-1 underline-offset-[10px]` : corLink
                   }`
                 }
@@ -84,7 +84,7 @@ const Navbar: React.FC = () => {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden xl:inline-flex items-center gap-3 rounded-full font-bold pl-6 pr-2 min-h-[46px] transition-colors ${botao}`}
+            className={`hidden xl:inline-flex items-center gap-3 rounded-full font-bold text-[12.5px] uppercase tracking-[0.18em] pl-6 pr-2 min-h-[46px] transition-colors ${botao}`}
             onClick={() => captureWhatsApp('navbar_desktop')}
           >
             <TextoRola>Agendar consulta</TextoRola>
