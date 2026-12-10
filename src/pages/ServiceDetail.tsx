@@ -1,50 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { CheckCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
-import SectionTitle from '../components/ui/SectionTitle';
-import Button from '../components/ui/Button';
-import incontinenciaImg from '../assets/incontinencia-servico.png';
-import dorPelvicaImg from '../assets/dor-pelvica.png';
-import disfuncaoServicoImg from '../assets/disfunçao-servico.png';
-import prolapsoImg from '../assets/prolapso-servico.png';
-import domicilioImg from '../assets/domicilio-servico.png';
-import posthog, { isPostHogConfigured } from '../posthog';
+import { ArrowLeft, Check, ChevronDown } from 'lucide-react';
+import incontinenciaImg from '../assets/incontinencia-servico.webp';
+import dorPelvicaImg from '../assets/dor-pelvica.webp';
+import disfuncaoServicoImg from '../assets/disfunçao-servico.webp';
+import prolapsoImg from '../assets/prolapso-servico.webp';
+import domicilioImg from '../assets/domicilio-servico.webp';
+import { BotaoWhatsApp, Curva, Rotulo, usePageTitle } from '../components/ui/brand';
+import { servicosPelvicos } from './Services';
 
-const ServiceDetail: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+type Servico = {
+  title: string;
+  description: string;
+  longDescription?: string;
+  image: string;
+  benefits: string[];
+  whatToExpect: string | string[];
+  faqs: { question: string; answer: string }[];
+};
 
-  const capture = (event: 'appointment_cta_clicked' | 'whatsapp_contact_initiated') => {
-    if (isPostHogConfigured) {
-      posthog.capture(event, { placement: 'service_detail' });
-    }
-  };
-
-  const captureNewsletterSubscriptionRequested = () => {
-    if (isPostHogConfigured) {
-      posthog.capture('newsletter_subscription_requested', { placement: 'service_detail' });
-    }
-  };
-  
-  // Dados do serviço
-  const services = {
+const services = {
     'dor-pelvica': {
       title: 'Fisioterapia para Dor Pélvica Feminina',
-      description: 'Tratamento especializado para dor pélvica, incluindo dispareunia e neuralgia do pudendo. Abordagem baseada em evidências com resultados efetivos. Atendimento em Campinas e região.',
+      description: 'Tratamento para dor pélvica, incluindo dispareunia e neuralgia do pudendo. Abordagem baseada em evidências. Atendimento em Campinas e região.',
       image: dorPelvicaImg,
       benefits: [
-        'Alívio efetivo da dor pélvica',
+        'Redução da dor pélvica',
         'Recuperação da função física',
         'Maior qualidade de vida',
-        'Redução do uso de medicamentos',
-        'Estratégias práticas de autocuidado',
+                'Estratégias práticas de autocuidado',
         'Prevenção de recorrências'
       ],
-      whatToExpect: 'Sua primeira consulta (60-90 minutos) é dedicada a uma avaliação detalhada para identificar as causas específicas da sua dor. Desenvolvo um plano personalizado que combina terapia manual, exercícios específicos e educação. Meu objetivo é proporcionar alívio duradouro e autonomia no seu cuidado.',
+      whatToExpect: 'Sua primeira consulta (60-90 minutos) é dedicada a uma avaliação detalhada para identificar as causas específicas da sua dor. Desenvolvo um plano personalizado que combina terapia manual, exercícios específicos e educação. Meu objetivo é reduzir a dor e dar autonomia no seu cuidado.',
       faqs: [
         {
           question: 'Quanto tempo leva para ver resultados?',
-          answer: 'O tempo de resposta varia conforme a causa e duração da sua dor. Algumas pacientes sentem alívio após 2-3 sessões, enquanto outras com condições mais complexas podem precisar de um tratamento mais extenso. Acompanho seu progresso de perto e ajusto o plano conforme necessário.'
+          answer: 'O tempo de resposta varia conforme a causa e a duração da sua dor. Algumas mulheres sentem alívio mais cedo; quadros mais complexos pedem um tratamento mais longo. Acompanho seu progresso de perto e ajusto o plano conforme necessário.'
         },
         {
           question: 'A terapia manual é desconfortável?',
@@ -58,8 +49,8 @@ const ServiceDetail: React.FC = () => {
     },
     'incontinencia': {
       title: 'Fisioterapia para Incontinência Urinária e Fecal',
-      description: 'Tratamento especializado para incontinência urinária e fecal, utilizando técnicas avançadas de fisioterapia pélvica.',
-      longDescription: 'A incontinência é uma condição comum entre mulheres, mas não precisa ser permanente. Meu programa de tratamento é personalizado e baseado em evidências científicas, combinando exercícios específicos, técnicas comportamentais e biofeedback quando necessário. Foco em resultados práticos que melhoram sua qualidade de vida e confiança.',
+      description: 'Tratamento para incontinência urinária e fecal, com treino do assoalho pélvico, treino vesical e orientações.',
+      longDescription: 'A incontinência é uma condição comum entre mulheres, mas não precisa ser permanente. Meu programa de tratamento é personalizado e baseado em evidências científicas, combinando exercícios específicos, técnicas comportamentais e biofeedback quando necessário. O foco é o que faz diferença no seu dia a dia.',
       image: incontinenciaImg,
       benefits: [
         'Melhora do controle da bexiga',
@@ -80,32 +71,32 @@ const ServiceDetail: React.FC = () => {
       faqs: [
         {
           question: 'Qual a eficácia do tratamento?',
-          answer: 'Estudos mostram que a fisioterapia pélvica tem taxa de sucesso de 70-80% para melhora significativa ou resolução dos sintomas. Os resultados são ainda melhores quando as pacientes seguem o programa de tratamento adequadamente.'
+          answer: 'A fisioterapia é o tratamento de primeira escolha para incontinência urinária, recomendado por diretrizes internacionais. Em revisões Cochrane, mulheres que fizeram o treino tiveram bem mais chance de relatar cura ou melhora do que as que não fizeram tratamento.'
         },
         {
           question: 'Quanto tempo leva para ver resultados?',
-          answer: 'Muitas pacientes notam melhorias nas primeiras 4-6 semanas de tratamento consistente. Resultados ótimos geralmente são alcançados em 3-6 meses, tempo necessário para fortalecer adequadamente os músculos do assoalho pélvico.'
+          answer: 'As diretrizes recomendam pelo menos 3 meses de treino supervisionado, que é o tempo que os músculos do assoalho pélvico precisam para ganhar força. Muitas mulheres percebem mudanças antes disso.'
         },
         {
           question: 'A incontinência tem cura?',
-          answer: 'Muitas pacientes alcançam resolução completa dos sintomas. Outras experimentam redução significativa nos episódios. O resultado depende da causa específica, gravidade e compromisso com o tratamento. Durante a avaliação, discutimos expectativas realistas para seu caso.'
+          answer: 'Muitas mulheres deixam de ter perdas e outras passam a ter bem menos episódios. O resultado depende da causa específica, gravidade e compromisso com o tratamento. Durante a avaliação, discutimos expectativas realistas para seu caso.'
         }
       ]
     },
     'prolapso-pelvico': {
       title: 'Tratamento para Prolapso de Órgãos Pélvicos',
-      description: 'Fisioterapia especializada para prolapso de bexiga, útero ou reto. Tratamento efetivo com exercícios, educação e acompanhamento personalizado. Atendimento em Campinas e região.',
+      description: 'Fisioterapia para prolapso de bexiga, útero ou reto. Tratamento com exercícios, educação e acompanhamento individualizado. Atendimento em Campinas e região.',
       longDescription: 'O prolapso pélvico é uma condição que afeta muitas mulheres, causando desconforto e impactando sua qualidade de vida. Meu tratamento é focado em reabilitação do assoalho pélvico, com exercícios personalizados e estratégias preventivas. Trabalho para melhorar seu conforto e função, sempre respeitando seu ritmo e necessidades.',
       image: prolapsoImg,
       benefits: [
         'Redução do desconforto pélvico',
-        'Melhora do suporte dos órgãos',
+        'Melhora dos sintomas de peso e pressão',
         'Alívio de sintomas urinários e intestinais',
-        'Prevenção da progressão do prolapso',
+        'Orientação para proteger o assoalho pélvico no dia a dia',
         'Orientação para atividades seguras',
         'Maior qualidade de vida'
       ],
-      whatToExpect: 'Sua primeira consulta (60-90 minutos) é dedicada a uma avaliação detalhada do seu assoalho pélvico e fatores de risco. Desenvolvo um plano personalizado com exercícios específicos, orientações posturais e estratégias preventivas. Meu objetivo é melhorar seu conforto e função, prevenindo a progressão do prolapso.',
+      whatToExpect: 'Sua primeira consulta (60-90 minutos) é dedicada a uma avaliação detalhada do seu assoalho pélvico e fatores de risco. Desenvolvo um plano personalizado com exercícios específicos, orientações posturais e estratégias preventivas. Meu objetivo é reduzir os sintomas e melhorar seu conforto no dia a dia.',
       faqs: [
         {
           question: 'O que é prolapso pélvico?',
@@ -113,11 +104,11 @@ const ServiceDetail: React.FC = () => {
         },
         {
           question: 'A fisioterapia realmente ajuda no prolapso?',
-          answer: 'Sim! A fisioterapia é o tratamento de primeira linha para prolapso leve a moderado. Exercícios específicos e orientações adequadas podem reduzir sintomas, melhorar o suporte dos órgãos e prevenir a progressão.'
+          answer: 'Sim. Diretrizes recomendam o treino supervisionado do assoalho pélvico como primeira opção para prolapso com sintomas. Num grande ensaio clínico, ele reduziu os sintomas em um ano.'
         },
         {
           question: 'Vou precisar de cirurgia?',
-          answer: 'Nem todos os casos de prolapso exigem cirurgia. Muitas pacientes apresentam melhora significativa apenas com fisioterapia. A decisão é individualizada e, se necessário, trabalho em conjunto com sua equipe médica.'
+          answer: 'Nem todos os casos de prolapso exigem cirurgia. Em muitos casos, a fisioterapia ajuda a controlar os sintomas. A decisão é individualizada e, se necessário, trabalho em conjunto com sua equipe médica.'
         },
         {
           question: 'Posso praticar atividade física?',
@@ -127,18 +118,18 @@ const ServiceDetail: React.FC = () => {
     },
     'disfuncao-sexual': {
       title: 'Fisioterapia para Disfunções Sexuais Femininas',
-      description: 'Tratamento especializado para dor na relação (dispareunia), vaginismo, aderência no clitóris e dificuldade de orgasmo. Abordagem baseada em evidências científicas, com foco em resultados e bem-estar. Atendimento em Campinas e região.',
-      longDescription: 'Entendo que questões de saúde sexual podem impactar significativamente sua qualidade de vida. Por isso, ofereço um tratamento especializado e personalizado para condições como dispareunia (dor durante a relação), vaginismo, aderência no clitóris e dificuldade de orgasmo. Minha abordagem combina técnicas de terapia manual, exercícios específicos e educação, sempre com base em evidências científicas. O ambiente é acolhedor e totalmente sigiloso, garantindo sua privacidade e conforto durante todo o processo.',
+      description: 'Tratamento para dor na relação (dispareunia), vaginismo, vulvodinia e dificuldade de orgasmo. Abordagem baseada em evidências científicas. Atendimento em Campinas e região.',
+      longDescription: 'Entendo que questões de saúde sexual podem impactar significativamente sua qualidade de vida. Por isso, ofereço um tratamento individualizado para condições como dispareunia (dor durante a relação), vaginismo, vulvodinia e dificuldade de orgasmo. Minha abordagem combina técnicas de terapia manual, exercícios específicos e educação, sempre com base em evidências científicas. O ambiente é acolhedor e totalmente sigiloso, garantindo sua privacidade e conforto durante todo o processo.',
       image: disfuncaoServicoImg,
       benefits: [
-        'Alívio efetivo da dor durante a relação sexual',
-        'Tratamento especializado para vaginismo',
+        'Redução da dor durante a relação sexual',
+        'Tratamento para vaginismo',
         'Recuperação da sensibilidade e função sexual',
         'Maior conforto e satisfação sexual',
         'Autoconhecimento e empoderamento',
-        'Resultados baseados em evidências científicas'
+        'Tratamento baseado em evidências científicas'
       ],
-      whatToExpect: 'Sua primeira consulta (60-90 minutos) é dedicada a uma avaliação detalhada para identificar as causas específicas da sua condição. Desenvolvo um plano de tratamento personalizado que inclui terapia manual, exercícios específicos e orientações práticas. Meu objetivo é proporcionar resultados efetivos e duradouros, sempre respeitando seu ritmo e conforto.',
+      whatToExpect: 'Sua primeira consulta (60-90 minutos) é dedicada a uma avaliação detalhada para identificar as causas específicas da sua condição. Desenvolvo um plano de tratamento personalizado que inclui terapia manual, exercícios específicos e orientações práticas. Sempre respeitando seu ritmo e conforto.',
       faqs: [
         {
           question: 'É comum sentir dor durante a relação sexual?',
@@ -146,11 +137,11 @@ const ServiceDetail: React.FC = () => {
         },
         {
           question: 'O que é vaginismo e como é o tratamento?',
-          answer: 'O vaginismo é uma condição que causa contração involuntária dos músculos do assoalho pélvico, tornando a penetração dolorosa ou impossível. Meu tratamento é progressivo e personalizado, combinando técnicas de relaxamento, exercícios específicos e terapia manual. Os resultados são significativos quando seguimos o plano adequadamente.'
+          answer: 'O vaginismo é uma condição que causa contração involuntária dos músculos do assoalho pélvico, tornando a penetração dolorosa ou impossível. Meu tratamento é progressivo e personalizado, combinando técnicas de relaxamento, exercícios específicos e terapia manual. O avanço é no seu ritmo, e você controla cada etapa.'
         },
         {
           question: 'Como a fisioterapia ajuda com dificuldade de orgasmo?',
-          answer: 'Minha abordagem foca em melhorar a função sexual através de exercícios específicos para os músculos do assoalho pélvico, técnicas de relaxamento e educação sobre anatomia. Trabalho para otimizar a circulação sanguínea, sensibilidade e controle muscular, elementos essenciais para a função sexual feminina.'
+          answer: 'Minha abordagem foca em melhorar a função sexual através de exercícios específicos para os músculos do assoalho pélvico, técnicas de relaxamento e educação sobre anatomia. Estudos mostram que o treino do assoalho pélvico pode melhorar excitação e orgasmo, embora a evidência ainda seja limitada. Quando necessário, trabalho junto com terapia sexual.'
         },
         {
           question: 'Como é garantida minha privacidade?',
@@ -158,49 +149,19 @@ const ServiceDetail: React.FC = () => {
         }
       ]
     },
-    'consultas-virtuais': {
-      title: 'Consultas Virtuais em Fisioterapia Pélvica',
-      description: 'Atendimento online especializado para avaliação, educação e exercícios em saúde pélvica. Conveniência e qualidade no conforto da sua casa. Atendimento para todo o Brasil.',
-      longDescription: 'Ofereço consultas virtuais para garantir seu acesso a cuidados especializados, mesmo à distância. Através de tecnologia segura, realizo avaliações completas, forneço educação personalizada e monitoro seu progresso. Ideal para avaliações iniciais, acompanhamento e situações onde o deslocamento é desafiador.',
-      image: 'https://images.pexels.com/photos/4064730/pexels-photo-4064730.jpeg?auto=compress&cs=tinysrgb&w=1600',
-      benefits: [
-        'Atendimento especializado em sua casa',
-        'Economia de tempo e deslocamento',
-        'Continuidade do tratamento à distância',
-        'Ambiente privado e seguro',
-        'Avaliação visual da técnica de exercícios',
-        'Horários flexíveis'
-      ],
-      whatToExpect: 'Sua primeira consulta virtual (60-90 minutos) é dedicada a uma avaliação detalhada e orientação personalizada. Você recebe um plano de exercícios e autocuidado adaptado à sua rotina, com suporte contínuo para garantir resultados.',
-      faqs: [
-        {
-          question: 'Quais problemas podem ser tratados virtualmente?',
-          answer: 'Muitos aspectos do cuidado pélvico podem ser abordados virtualmente, incluindo avaliações iniciais, instrução de exercícios, educação sobre autocuidado e treinamento comportamental. Condições que requerem terapia manual eventualmente precisarão de atendimento presencial, mas a consulta virtual pode complementar o tratamento.'
-        },
-        {
-          question: 'Como é garantida a privacidade?',
-          answer: 'Uso plataformas seguras com criptografia ponta a ponta. As sessões nunca são gravadas sem seu consentimento, e toda documentação segue rigorosos padrões de confidencialidade. Recomendo um ambiente privado para as consultas.'
-        },
-        {
-          question: 'Que equipamento preciso?',
-          answer: 'Basta um dispositivo com câmera e microfone (computador, tablet ou celular), internet estável e um espaço de 2x2 metros para exercícios. Itens básicos como tapete de yoga podem ser úteis. Forneço orientações específicas antes da consulta.'
-        }
-      ]
-    },
     'atendimento-domiciliar': {
       title: 'Fisioterapia Pélvica Domiciliar em Campinas',
-      description: 'Atendimento especializado no conforto da sua casa. Ideal para quem busca comodidade, privacidade e resultados. Atendimento em Campinas e região.',
-      longDescription: 'Levo o atendimento especializado até você, ideal para quem busca comodidade e privacidade sem sair de casa. Realizo avaliações, tratamentos e orientações de forma segura e acolhedora, adaptando o ambiente para garantir os melhores resultados. Perfeito para pacientes com mobilidade reduzida, pós-operatório, gestantes ou quem prefere o conforto do lar.',
+      description: 'Atendimento no conforto da sua casa. Ideal para quem busca comodidade e privacidade. Atendimento em Campinas e região.',
+      longDescription: 'Levo o atendimento até você, ideal para quem busca comodidade e privacidade sem sair de casa. Realizo avaliações, tratamentos e orientações de forma segura e acolhedora, adaptando o atendimento ao ambiente da casa. Indicado para pacientes com mobilidade reduzida, pós-operatório, gestantes ou quem prefere o conforto do lar.',
       image: domicilioImg,
       benefits: [
         'Conforto e privacidade em casa',
         'Atendimento personalizado',
         'Ideal para mobilidade reduzida',
         'Continuidade do tratamento',
-        'Maior segurança',
         'Horários flexíveis'
       ],
-      whatToExpect: 'Sua primeira consulta domiciliar (60-90 minutos) é dedicada a uma avaliação completa e adaptação do tratamento ao seu espaço e necessidades. Meu objetivo é garantir conforto, segurança e resultados efetivos, com orientações detalhadas para seu autocuidado.',
+      whatToExpect: 'Sua primeira consulta domiciliar (60-90 minutos) é dedicada a uma avaliação completa e adaptação do tratamento ao seu espaço e necessidades. Meu objetivo é garantir conforto e segurança, com orientações detalhadas para seu autocuidado.',
       faqs: [
         {
           question: 'Quem pode se beneficiar do atendimento em casa?',
@@ -212,166 +173,153 @@ const ServiceDetail: React.FC = () => {
         },
         {
           question: 'O atendimento em casa tem a mesma qualidade?',
-          answer: 'Sim! O cuidado é idêntico ao do consultório, com a vantagem de ser realizado em um ambiente familiar e confortável para você. Mantenho os mesmos padrões de qualidade e resultados.'
+          answer: 'Sim. O cuidado segue os mesmos critérios do consultório, com a vantagem de acontecer num ambiente familiar e confortável para você.'
         }
       ]
     }
   };
   
-  // Type assertion for TypeScript
-  const service = services[id as keyof typeof services];
-  
+
+const Pergunta: React.FC<{ p: string; r: string }> = ({ p, r }) => {
+  const [aberta, setAberta] = useState(false);
+  return (
+    <div className="bg-papel border border-linha rounded-card">
+      <button
+        className="w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px]"
+        onClick={() => setAberta((v) => !v)}
+        aria-expanded={aberta}
+      >
+        <span className="font-serif text-[21px] leading-snug text-vinho-noite">{p}</span>
+        <ChevronDown className={`shrink-0 text-vinho transition-transform ${aberta ? 'rotate-180' : ''}`} />
+      </button>
+      {aberta && <p className="px-6 pb-6 text-cafe-suave">{r}</p>}
+    </div>
+  );
+};
+
+const ServiceDetail: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const service = (services as Record<string, Servico>)[id ?? ''];
+
+  usePageTitle(
+    service ? `${service.title} · Jéssica Godoi Fisioterapia` : 'Tratamento não encontrado · Jéssica Godoi Fisioterapia',
+    service?.description
+  );
+
   if (!service) {
     return (
-      <div className="pt-32 pb-16 text-center">
-        <h1 className="text-2xl font-bold mb-4">Serviço não encontrado</h1>
-        <Link to="/services" className="text-blue-200 hover:text-white">
-          Voltar para todos os serviços
+      <div className="container mx-auto px-4 py-24 text-center">
+        <h1 className="text-[34px] text-vinho-noite mb-4">Tratamento não encontrado</h1>
+        <Link to="/fisioterapia-pelvica" className="font-bold text-vinho underline underline-offset-4">
+          Ver todos os tratamentos de fisioterapia pélvica
         </Link>
       </div>
     );
   }
 
+  const outros = servicosPelvicos.filter((s) => s.id !== id).slice(0, 3);
+
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 bg-sand-to-coral text-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <Link to="/services" className="inline-flex items-center text-terracota-100 hover:text-white mb-6">
-              <ArrowLeft size={16} className="mr-1" /> Voltar para Todos os Serviços
+      <section className="tex-veludo text-aveia">
+        <div className="container mx-auto px-4 md:px-6 py-12 md:py-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
+          <div>
+            <Link
+              to="/fisioterapia-pelvica"
+              className="inline-flex items-center gap-2 text-aveia/85 hover:text-aveia mb-6 min-h-[44px] font-bold"
+            >
+              <ArrowLeft size={18} aria-hidden="true" /> Todos os tratamentos
             </Link>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">{service.title}</h1>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              {service.description}
-            </p>
+            <Rotulo className="text-vinho-rose mb-4">Fisioterapia pélvica</Rotulo>
+            <h1 className="text-[36px] md:text-[50px] leading-[1.1] text-aveia mb-6">{service.title}</h1>
+            <p className="text-xl text-aveia/90 mb-8 max-w-2xl">{service.description}</p>
+            <BotaoWhatsApp placement="service_detail" tom="claro" grande />
+          </div>
+          <div className="hidden lg:block px-6">
+            <div className="arco overflow-hidden aspect-[4/5] bg-vinho-rose/20 border border-aveia/20">
+              <img src={service.image} alt="" className="w-full h-full object-cover" />
+            </div>
           </div>
         </div>
       </section>
+      <Curva cor="fill-aveia" className="-mt-10 md:-mt-16 relative" />
 
-      {/* Testimonials Section */}
-      <section className="py-16 md:py-20 bg-gray-50">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            {/* Seção de depoimentos removida */}
+      <section className="py-10 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[1.5fr_1fr] gap-10 lg:gap-16">
+          <div className="prose prose-vinho max-w-leitura">
+            {service.longDescription && <p className="text-xl">{service.longDescription}</p>}
+            <h2>Como é a primeira consulta</h2>
+            {Array.isArray(service.whatToExpect) ? (
+              <ul>
+                {service.whatToExpect.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>{service.whatToExpect}</p>
+            )}
           </div>
+
+          <aside className="bg-vinho-rose rounded-card p-6 md:p-8 h-fit">
+            <h2 className="text-[24px] text-vinho-noite mb-5">O que o tratamento busca</h2>
+            <ul className="space-y-3">
+              {service.benefits.map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <span className="mt-1 w-6 h-6 rounded-full bg-vinho text-aveia flex items-center justify-center shrink-0">
+                    <Check size={15} aria-hidden="true" />
+                  </span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[15px] text-cafe-suave mt-6">
+              Cada caso é único: os objetivos são definidos com você depois da avaliação.
+            </p>
+          </aside>
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <img 
-                src={service.image} 
-                alt={service.title + ' - Fisioterapia Pélvica em Campinas, consultório com tons terrosos aesthetic'} 
-                className="rounded-lg shadow-xl w-full h-auto object-cover"
-              />
-              
-              <div className="mt-12">
-                <h3 className="font-serif text-2xl font-bold text-gray-800 mb-6">Benefícios</h3>
-                <ul className="space-y-3">
-                  {service.benefits.map((benefit, index) => (
-                    <li key={index} className="flex items-start">
-                      <CheckCircle className="text-terracota-600 mr-2 h-5 w-5 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            
-            <div>
-              <SectionTitle 
-                subtitle="Cuidado Especializado" 
-                title={service.title}
-              />
-              
-              <div className="prose prose-lg max-w-none text-gray-600 mb-8">
-                <p className="leading-relaxed">{service.description}</p>
-              </div>
-              
-              <div className="bg-white p-8 rounded-lg shadow-sm">
-                <h3 className="font-serif text-2xl font-bold text-gray-800 mb-4">O que Esperar</h3>
-                <div className="prose prose-lg max-w-none text-gray-600">
-                  {Array.isArray(service.whatToExpect) ? (
-                    <ul className="space-y-2">
-                      {service.whatToExpect.map((item: string, index: number) => (
-                        <li key={index} className="flex items-start">
-                          <CheckCircle className="w-5 h-5 text-terracotta mt-1 mr-2 flex-shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="leading-relaxed">{service.whatToExpect}</p>
-                  )}
-                </div>
-              </div>
-              
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="font-serif text-2xl font-bold text-gray-800 mb-6">Perguntas Frequentes</h3>
-                <div className="space-y-6">
-                  {service.faqs.map((faq, index) => (
-                    <div key={index}>
-                      <h4 className="font-medium text-gray-800 mb-2">{faq.question}</h4>
-                      <p className="text-gray-600">{faq.answer}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+      {service.faqs.length > 0 && (
+        <section className="py-10 md:py-16">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-[30px] md:text-[36px] text-cafe mb-8 text-center">Perguntas frequentes</h2>
+            <div className="max-w-3xl mx-auto space-y-4">
+              {service.faqs.map((f) => (
+                <Pergunta key={f.question} p={f.question} r={f.answer} />
+              ))}
             </div>
           </div>
-          
-          <div className="mt-16 text-center">
-            <div className="bg-terracota-50 p-8 rounded-lg mb-12 shadow-sm">
-              <h3 className="font-serif text-2xl font-bold text-gray-800 mb-4">Receba Conteúdo Exclusivo</h3>
-              <p className="text-gray-600 max-w-2xl mx-auto mb-6">
-                Semanalmente, envio dicas práticas de autocuidado, informações sobre saúde feminina e novidades sobre tratamentos. 
-                Tudo para ajudar você a cuidar melhor da sua saúde pélvica, com conteúdo selecionado especialmente para mulheres.
-              </p>
-              <form className="max-w-md mx-auto" onSubmit={captureNewsletterSubscriptionRequested}>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="email"
-                    placeholder="Digite seu e-mail"
-                    className="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-terracota-500 text-gray-700"
-                  />
-                  <button
-                    type="submit"
-                    className="px-6 py-3 bg-terracota-600 text-white rounded-lg hover:bg-terracota-700 transition-colors font-medium"
-                  >
-                    Receber Conteúdo
-                  </button>
-                </div>
-                <p className="text-sm text-gray-500 mt-3">
-                  Seu e-mail está seguro. Você receberá apenas conteúdo relevante e pode cancelar quando quiser.
-                </p>
-              </form>
-            </div>
+        </section>
+      )}
 
-            <h3 className="font-serif text-2xl font-bold text-gray-800 mb-6">Pronto para Começar?</h3>
-            <p className="text-gray-600 max-w-2xl mx-auto mb-8">
-              Dê o primeiro passo em direção a uma melhor saúde pélvica. Agende uma consulta para discutir suas necessidades e desenvolver um plano de tratamento personalizado.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link to="/contact" onClick={() => capture('appointment_cta_clicked')}>
-                <Button variant="primary" size="lg">
-                  Agendar Consulta
-                </Button>
-              </Link>
-              <a 
-                href="https://wa.link/32p5y9" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                onClick={() => capture('whatsapp_contact_initiated')}
+      <section className="py-10 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
+          <h2 className="text-[28px] text-cafe mb-6">Outros tratamentos</h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            {outros.map((s) => (
+              <Link
+                key={s.id}
+                to={`/fisioterapia-pelvica/${s.id}`}
+                className="bg-papel border border-linha rounded-card p-6 hover:shadow-[0_10px_28px_rgba(94,31,40,0.12)] transition-shadow"
               >
-                <Button variant="outline" size="lg">
-                  Contato via WhatsApp
-                </Button>
-              </a>
+                <h3 className="text-[21px] text-vinho-noite mb-2">{s.title}</h3>
+                <span className="font-bold text-vinho underline underline-offset-[6px] decoration-2">
+                  Saiba mais <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-16 md:pb-24">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="tex-veludo rounded-[32px] text-aveia px-6 py-12 md:px-14 md:py-14 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+            <div>
+              <h2 className="text-[28px] md:text-[36px] text-aveia mb-2">Vamos conversar sobre o seu caso?</h2>
+              <p className="text-aveia/85">Me conte o que você está sentindo pelo WhatsApp.</p>
             </div>
+            <BotaoWhatsApp placement="service_detail_cta" tom="claro" grande evento="whatsapp" />
           </div>
         </div>
       </section>

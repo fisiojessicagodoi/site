@@ -1,245 +1,251 @@
-import React from 'react';
-import { Activity, Heart, Baby, Droplet, Smile, Video, ArrowRight, Home } from 'lucide-react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import SectionTitle from '../components/ui/SectionTitle';
-import Button from '../components/ui/Button';
-import incontinenciaImg from '../assets/incontinencia-servico.png';
-import dorPelvicaImg from '../assets/dor-pelvica.png';
-import disfuncaoServicoImg from '../assets/disfunçao-servico.png';
-import prolapsoImg from '../assets/prolapso-servico.png';
-import domicilioImg from '../assets/domicilio-servico.png';
+import { ChevronDown, MapPin } from 'lucide-react';
+import incontinenciaImg from '../assets/incontinencia-servico.webp';
+import dorPelvicaImg from '../assets/dor-pelvica.webp';
+import disfuncaoServicoImg from '../assets/disfunçao-servico.webp';
+import prolapsoImg from '../assets/prolapso-servico.webp';
+import domicilioImg from '../assets/domicilio-servico.webp';
+import Logo from '../components/ui/Logo';
+import {
+  BotaoWhatsApp,
+  Curva,
+  ENDERECO,
+  MAPA_URL,
+  Rotulo,
+  TituloSecao,
+  usePageTitle,
+} from '../components/ui/brand';
 import posthog, { isPostHogConfigured } from '../posthog';
 
-// SVG minimalista de útero
-const UteroIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-terracota-600">
-    <path d="M8 10C8 6.686 10.686 4 14 4h4c3.314 0 6 2.686 6 6v2c0 2.21-1.79 4-4 4h-2v8a2 2 0 1 1-4 0v-8h-2c-2.21 0-4-1.79-4-4v-2z" stroke="currentColor" strokeWidth="2" fill="none"/>
-    <circle cx="10" cy="10" r="2" stroke="currentColor" strokeWidth="2" fill="none"/>
-    <circle cx="22" cy="10" r="2" stroke="currentColor" strokeWidth="2" fill="none"/>
-  </svg>
-);
+export const servicosPelvicos = [
+  {
+    id: 'dor-pelvica',
+    title: 'Dor pélvica crônica e aguda',
+    description:
+      'Tratamento para dor pélvica crônica, dor na relação (dispareunia) e vulvodinia, com terapia manual, exercícios e educação, baseado em evidências.',
+    image: dorPelvicaImg,
+  },
+  {
+    id: 'incontinencia',
+    title: 'Incontinência urinária e fecal',
+    description:
+      'Fisioterapia pélvica, o tratamento de primeira escolha para incontinência segundo diretrizes internacionais. Tratamento para incontinência urinária de esforço, urgência, mista e incontinência fecal, com exercícios, biofeedback e orientações personalizadas.',
+    image: incontinenciaImg,
+  },
+  {
+    id: 'prolapso-pelvico',
+    title: 'Prolapso de órgãos pélvicos',
+    description:
+      'Fisioterapia para prolapso de bexiga, útero ou reto, com foco na redução dos sintomas por meio de treino do assoalho pélvico, educação e acompanhamento individualizado.',
+    image: prolapsoImg,
+  },
+  {
+    id: 'disfuncao-sexual',
+    title: 'Disfunções sexuais femininas',
+    description:
+      'Abordagem fisioterapêutica para dor na relação (dispareunia), vaginismo, dificuldade de orgasmo, desejo sexual baixo e outras disfunções sexuais femininas. Tratamento humanizado, sigiloso e baseado em ciência.',
+    image: disfuncaoServicoImg,
+  },
+  {
+    id: 'atendimento-domiciliar',
+    title: 'Fisioterapia pélvica em casa',
+    description:
+      'Fisioterapia pélvica no conforto da sua casa, em Campinas. Ideal para quem busca comodidade, privacidade e acompanhamento personalizado.',
+    image: domicilioImg,
+  },
+];
+
+const etapas = [
+  {
+    titulo: 'Avaliação inicial',
+    texto:
+      'Sua primeira consulta inclui uma conversa detalhada sobre seu histórico de saúde e o que você sente, seguida por uma avaliação física completa. Isso me ajuda a entender as causas dos seus sintomas e a montar um plano de tratamento personalizado.',
+  },
+  {
+    titulo: 'Plano de tratamento personalizado',
+    texto:
+      'Com base na sua avaliação, monto um plano que combina técnicas como terapia manual, exercícios direcionados, biofeedback e educação, de acordo com as suas necessidades e objetivos.',
+  },
+  {
+    titulo: 'Sessões de tratamento',
+    texto:
+      'As sessões colocam o plano em prática com terapia manual, exercícios guiados e acompanhamento do progresso. Ajusto as técnicas conforme a sua resposta.',
+  },
+  {
+    titulo: 'Exercícios para casa e educação',
+    texto:
+      'Uma parte essencial do tratamento é aprender estratégias e exercícios para praticar em casa. Você recebe orientações claras para apoiar seu progresso entre as sessões.',
+  },
+  {
+    titulo: 'Reavaliação e cuidado a longo prazo',
+    texto:
+      'Reavalio sua evolução regularmente e ajusto o plano. Conforme você progride, seguimos para uma fase de manutenção, com foco em prevenir que os sintomas voltem.',
+  },
+];
+
+const perguntas = [
+  {
+    p: 'O que devo esperar durante minha primeira consulta?',
+    r: 'Sua primeira consulta inclui uma conversa detalhada sobre seus sintomas e histórico, seguida por uma avaliação física. Explico o que encontrei e o plano de tratamento recomendado.',
+  },
+  {
+    p: 'De quantas sessões precisarei?',
+    r: 'O número de sessões varia conforme a sua condição, a gravidade e como seu corpo responde ao tratamento. Para incontinência e prolapso, as diretrizes recomendam pelo menos 3 meses de treino supervisionado. Depois da avaliação, explico a estimativa para o seu caso.',
+  },
+  {
+    p: 'A fisioterapia pélvica é dolorosa?',
+    r: 'O objetivo é reduzir a dor, não causá-la. Algumas técnicas podem causar um desconforto passageiro, especialmente em áreas sensíveis, mas o tratamento nunca deve ser excessivamente doloroso. Trabalho dentro do seu nível de conforto e ajusto a abordagem conforme o que você sente.',
+  },
+  {
+    p: 'Preciso de encaminhamento para marcar uma consulta?',
+    r: 'Não, o encaminhamento médico não é necessário para marcar uma consulta comigo. O atendimento é particular, com recibo. Para pedir reembolso, alguns planos de saúde exigem pedido médico: vale confirmar com o seu antes.',
+  },
+  {
+    p: 'O que devo vestir para a consulta?',
+    r: 'Use roupas confortáveis. A avaliação é sempre explicada antes e feita com o seu consentimento, respeitando seu conforto e privacidade.',
+  },
+];
+
+const Pergunta: React.FC<{ p: string; r: string }> = ({ p, r }) => {
+  const [aberta, setAberta] = useState(false);
+  return (
+    <div className="bg-papel border border-linha rounded-card">
+      <button
+        className="w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px]"
+        onClick={() => setAberta((v) => !v)}
+        aria-expanded={aberta}
+      >
+        <span className="font-serif text-[21px] leading-snug text-vinho-noite">{p}</span>
+        <ChevronDown className={`shrink-0 text-vinho transition-transform ${aberta ? 'rotate-180' : ''}`} />
+      </button>
+      {aberta && <p className="px-6 pb-6 text-cafe-suave">{r}</p>}
+    </div>
+  );
+};
 
 const Services: React.FC = () => {
+  usePageTitle(
+    'Fisioterapia Pélvica no Cambuí · Jéssica Godoi Fisioterapia',
+    'Fisioterapia pélvica para mulheres no Cambuí, Campinas: incontinência urinária, dor pélvica, dor na relação, prolapso. Atendimento particular, individualizado e baseado em evidências.'
+  );
+
   const captureServiceDetailsOpened = () => {
     if (isPostHogConfigured) {
       posthog.capture('service_details_opened', { placement: 'services_page' });
     }
   };
 
-  const services = [
-    {
-      id: 'dor-pelvica',
-      title: 'Fisioterapia para Dor Pélvica Crônica e Aguda',
-      description: 'Tratamento especializado para dor pélvica crônica e aguda, incluindo dispareunia, neuralgia do pudendo, prostatite crônica e outras causas. Abordagem baseada em evidências com terapia manual, exercícios e educação para alívio duradouro.',
-      image: dorPelvicaImg,
-      icon: <Activity className="w-8 h-8" />,
-    },
-    {
-      id: 'incontinencia',
-      title: 'Fisioterapia para Incontinência Urinária e Fecal',
-      description: 'Recupere o controle da bexiga e do intestino com técnicas avançadas de fisioterapia pélvica. Tratamento para incontinência urinária de esforço, urgência, mista e incontinência fecal, com exercícios, biofeedback e orientações personalizadas.',
-      image: incontinenciaImg,
-      icon: <Droplet className="w-8 h-8" />,
-    },
-    {
-      id: 'prolapso-pelvico',
-      title: 'Tratamento para Prolapso de Órgãos Pélvicos',
-      description: 'Fisioterapia especializada para prolapso de bexiga, útero ou reto. Alívio dos sintomas, melhora do suporte pélvico e prevenção da progressão do prolapso com exercícios, educação e acompanhamento individualizado.',
-      image: prolapsoImg,
-      icon: <UteroIcon />,
-    },
-    {
-      id: 'disfuncao-sexual',
-      title: 'Fisioterapia para Disfunções Sexuais Femininas',
-      description: 'Abordagem fisioterapêutica para dor na relação (dispareunia), vaginismo, dificuldade de orgasmo, desejo sexual baixo e outras disfunções sexuais femininas. Tratamento humanizado, sigiloso e baseado em ciência.',
-      image: disfuncaoServicoImg,
-      icon: <Heart className="w-8 h-8" />,
-    },
-    {
-      id: 'atendimento-domiciliar',
-      title: 'Fisioterapia Pélvica Domiciliar em Campinas',
-      description: 'Receba atendimento especializado de fisioterapia pélvica no conforto da sua casa em Campinas e região. Ideal para quem busca comodidade, privacidade e acompanhamento personalizado.',
-      image: domicilioImg,
-      icon: <Home className="w-8 h-8" />,
-    },
-  ];
-
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 bg-terracota-800 text-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">Serviços</h1>
-            <p className="text-lg text-white leading-relaxed font-medium">
-              Tratamentos abrangentes de fisioterapia pélvica adaptados às suas necessidades únicas.
+      {/* Topo */}
+      <section className="tex-veludo text-aveia relative overflow-hidden">
+        <Logo
+          size={520}
+          strokeWidth={1.2}
+          className="absolute -right-24 -bottom-24 text-aveia/10 hidden md:block"
+          title=""
+        />
+        <div className="container mx-auto px-4 md:px-6 py-16 md:py-24 relative">
+          <div className="max-w-3xl">
+            <Rotulo className="text-vinho-rose mb-4">Fisioterapia pélvica · Consultório no Cambuí</Rotulo>
+            <h1 className="text-[38px] md:text-[54px] leading-[1.08] text-aveia mb-6">
+              Fisioterapia pélvica para mulheres, com acolhimento e ciência
+            </h1>
+            <p className="text-xl text-aveia/90 mb-8 max-w-2xl">
+              Atendimento particular e individualizado para escape de urina, dor pélvica, dor na relação, prolapso e outras
+              questões que muitas vezes não se fala. Tudo explicado com calma, no seu tempo.
             </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <BotaoWhatsApp placement="pelvica_hero" tom="claro" grande />
+              <a href="#tratamentos" className="inline-flex items-center justify-center rounded-full font-bold min-h-[52px] px-8 py-4 text-lg border-2 border-aveia/80 text-aveia hover:bg-aveia hover:text-vinho-noite transition-colors">
+                Ver tratamentos
+              </a>
+            </div>
           </div>
         </div>
       </section>
+      <Curva cor="fill-aveia" className="-mt-10 md:-mt-16 relative" />
 
-      {/* Services Overview */}
-      <section className="py-16 md:py-24">
+      {/* Tratamentos */}
+      <section id="tratamentos" className="py-12 md:py-20 scroll-mt-28">
         <div className="container mx-auto px-4 md:px-6">
-          <SectionTitle 
-            subtitle="Cuidado Especializado" 
-            title="Serviços de Fisioterapia Pélvica"
-            centered 
+          <TituloSecao
+            rotulo="Cuidado individualizado"
+            titulo="O que eu trato na fisioterapia pélvica"
+            texto="Cada tratamento começa por uma avaliação completa e é ajustado ao que você sente e ao seu momento de vida."
           />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-            {services.map((service) => (
-              <div key={service.id} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                <img src={service.image} alt={service.title} className="w-full h-52 object-cover" />
-                <div className="p-6 flex-grow">
-                  <div className="text-terracota-600 mb-4">{service.icon}</div>
-                  <h3 className="font-serif text-xl font-bold text-gray-800 mb-3">{service.title}</h3>
-                  <p className="text-gray-600 mb-4">{service.description}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {servicosPelvicos.map((s) => (
+              <Link
+                key={s.id}
+                to={`/fisioterapia-pelvica/${s.id}`}
+                onClick={captureServiceDetailsOpened}
+                className="group bg-papel border border-linha rounded-card overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(94,31,40,0.12)] transition-shadow"
+              >
+                <div className="px-5 pt-5">
+                  <div className="arco overflow-hidden bg-vinho-rose aspect-[4/3]">
+                    <img src={s.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                  </div>
                 </div>
-                <div className="px-6 pb-6">
-                  <Link 
-                    to={`/services/${service.id}`} 
-                    className="inline-flex items-center text-terracota-600 hover:text-terracota-800 font-medium"
-                    onClick={captureServiceDetailsOpened}
-                  >
-                    Saiba mais <ArrowRight size={16} className="ml-1" />
-                  </Link>
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-[23px] leading-snug text-vinho-noite mb-3">{s.title}</h3>
+                  <p className="text-cafe-suave flex-grow">{s.description}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 font-bold text-vinho underline decoration-2 underline-offset-[6px]">
+                    Saiba mais <span aria-hidden="true">→</span>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      {/* Como funciona */}
+      <Curva cor="fill-vinho-rose" />
+      <section className="bg-vinho-rose py-12 md:py-20">
         <div className="container mx-auto px-4 md:px-6">
-          <SectionTitle 
-            subtitle="Minha Abordagem" 
-            title="Processo de Tratamento"
-            centered 
-          />
-          
-          <div className="max-w-4xl mx-auto mt-12">
-            <div className="space-y-12">
-              <div className="flex flex-col md:flex-row gap-6">
-                <div className="bg-terracota-600 text-white rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl flex-shrink-0 md:mt-4">
-                  1
-                </div>
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-gray-800 mb-3">Avaliação Inicial</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Sua primeira consulta inclui uma discussão detalhada do seu histórico de saúde e preocupações, seguida por uma avaliação física completa. Isso me ajuda a entender as causas profundas dos seus sintomas e a desenvolver um plano de tratamento personalizado.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex flex-col md:flex-row gap-6">
-                <div className="bg-terracota-600 text-white rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl flex-shrink-0 md:mt-4">
-                  2
-                </div>
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-gray-800 mb-3">Plano de Tratamento Personalizado</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Com base na sua avaliação, crio um protocolo de tratamento personalizado combinando várias técnicas, como terapia manual, exercícios direcionados, biofeedback e educação. Seu plano é projetado para atender às suas necessidades e objetivos específicos.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex flex-col md:flex-row gap-6">
-                <div className="bg-terracota-600 text-white rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl flex-shrink-0 md:mt-4">
-                  3
-                </div>
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-gray-800 mb-3">Sessões de Tratamento Ativo</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    As sessões de tratamento regulares concentram-se na implementação do seu plano através de terapia manual, exercícios guiados e monitoramento do progresso. Ajusto as técnicas conforme necessário, com base na sua resposta e necessidades em evolução.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex flex-col md:flex-row gap-6">
-                <div className="bg-terracota-600 text-white rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl flex-shrink-0 md:mt-4">
-                  4
-                </div>
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-gray-800 mb-3">Programa Domiciliar e Educação</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Um componente essencial do seu tratamento é aprender estratégias de autogerenciamento e exercícios para praticar em casa. Forneço instruções claras e recursos para apoiar seu progresso entre as sessões.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex flex-col md:flex-row gap-6">
-                <div className="bg-terracota-600 text-white rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl flex-shrink-0 md:mt-4">
-                  5
-                </div>
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-gray-800 mb-3">Avaliação do Progresso e Bem-estar a Longo Prazo</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Avalio regularmente sua melhora e ajusto seu plano de acordo. Conforme você progride, faço a transição para um programa de manutenção focado em prevenir recorrências e otimizar sua saúde pélvica a longo prazo.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <TituloSecao rotulo="Minha abordagem" titulo="Como é o tratamento" corTitulo="text-vinho-noite" />
+          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {etapas.map((e, i) => (
+              <li key={e.titulo} className="bg-papel rounded-card p-6 md:p-7 flex flex-col gap-3">
+                <span className="w-12 h-12 rounded-full bg-vinho text-aveia font-serif text-xl flex items-center justify-center">
+                  {i + 1}
+                </span>
+                <h3 className="text-[22px] text-vinho-noite">{e.titulo}</h3>
+                <p className="text-cafe-suave">{e.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <Curva cor="fill-vinho-rose" invertida />
+
+      {/* Perguntas */}
+      <section className="py-12 md:py-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <TituloSecao rotulo="Perguntas comuns" titulo="Perguntas frequentes" centro />
+          <div className="max-w-3xl mx-auto space-y-4">
+            {perguntas.map((q) => (
+              <Pergunta key={q.p} p={q.p} r={q.r} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 md:py-24">
+      {/* Chamada final */}
+      <section className="pb-16 md:pb-24">
         <div className="container mx-auto px-4 md:px-6">
-          <SectionTitle 
-            subtitle="Perguntas Comuns" 
-            title="Perguntas Frequentes"
-            centered 
-          />
-          
-          <div className="max-w-3xl mx-auto mt-12">
-            <div className="space-y-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-serif text-xl font-bold text-gray-800 mb-3">O que devo esperar durante minha primeira consulta?</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Sua primeira consulta incluirá uma discussão detalhada sobre seus sintomas e histórico médico, seguida por uma avaliação física. Explicaremos nossas descobertas e delinearemos um plano de tratamento recomendado. As consultas iniciais geralmente duram de 60 a 75 minutos.
-                </p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-serif text-xl font-bold text-gray-800 mb-3">De quantas sessões precisarei?</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  O número de sessões varia dependendo da sua condição, sua gravidade e como seu corpo responde ao tratamento. Alguns pacientes observam melhora em 4-6 sessões, enquanto outros com condições complexas podem se beneficiar de um curso de tratamento mais longo. Forneceremos uma estimativa mais específica após sua avaliação.
-                </p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-serif text-xl font-bold text-gray-800 mb-3">A fisioterapia pélvica é dolorosa?</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  O objetivo é reduzir a dor, não causá-la. Algumas técnicas podem causar desconforto temporário, especialmente ao tratar áreas sensíveis, mas o tratamento nunca deve ser excessivamente doloroso. Trabalhamos dentro do seu nível de conforto e ajustamos nossa abordagem com base no seu feedback.
-                </p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-serif text-xl font-bold text-gray-800 mb-3">Preciso de um encaminhamento para marcar uma consulta?</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Não, um encaminhamento médico não é necessário para marcar uma consulta comigo. No entanto, alguns planos de seguro podem exigir um encaminhamento para cobertura, então é melhor verificar com sua operadora se você planeja solicitar reembolso.
-                </p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-serif text-xl font-bold text-gray-800 mb-3">O que devo vestir para minha consulta?</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Recomenda-se roupas confortáveis e folgadas. Para tratamentos na parte inferior do corpo, pode ser necessário vestir shorts ou uma bata que fornecemos. Seu conforto e dignidade são sempre priorizados durante os tratamentos.
-                </p>
-              </div>
+          <div className="tex-veludo rounded-[32px] text-aveia px-6 py-12 md:px-14 md:py-16 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+            <div>
+              <h2 className="text-[30px] md:text-[40px] leading-tight text-aveia mb-4">Ainda tem dúvidas? Vamos conversar.</h2>
+              <p className="text-aveia/85 text-lg">Me chama no WhatsApp e conte o que você está sentindo. Respondo com calma.</p>
             </div>
-            
-            <div className="mt-12 text-center">
-              <p className="text-gray-600 mb-6">Ainda tem dúvidas? Ficarei feliz em ajudar.</p>
-              <Link to="/contact">
-                <Button variant="primary" size="lg">
-                  Entre em Contato
-                </Button>
-              </Link>
+            <div className="flex flex-col gap-4 md:items-end">
+              <BotaoWhatsApp placement="pelvica_cta_final" tom="claro" grande />
+              <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-aveia/85 hover:text-aveia text-[16px]">
+                <MapPin size={18} aria-hidden="true" /> {ENDERECO}
+              </a>
             </div>
           </div>
         </div>

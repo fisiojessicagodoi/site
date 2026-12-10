@@ -1,198 +1,209 @@
 import React from 'react';
-import SectionTitle from '../components/ui/SectionTitle';
-import { CheckCircle2, Award, GraduationCap, Heart, Clock } from 'lucide-react';
-import jessicaPerfilImg from '../assets/jessica-perfil.jpg.jpg';
 import { Link } from 'react-router-dom';
+import { Check } from 'lucide-react';
+import jessicaPerfilImg from '../assets/jessica-perfil.jpg.webp';
+import jessicaLivrosImg from '../assets/jessica-livros.jpg.webp';
+import {
+  BotaoWhatsApp,
+  CREFITO,
+  Curva,
+  FotoArco,
+  Rotulo,
+  TituloSecao,
+  usePageTitle,
+} from '../components/ui/brand';
+
+const formacao = [
+  'Graduada em Fisioterapia pela UFSCar',
+  'Pós-graduada em Saúde da Mulher pelo CAISM-Unicamp',
+  'Certificação em Reabilitação do Assoalho Pélvico',
+  'Pesquisadora em saúde da mulher desde 2019',
+  'Publicações científicas nacionais e internacionais',
+];
+
+const pubmed = (titulo: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(titulo)}`;
+
+const publicacoes = [
+  {
+    ano: '2025',
+    titulo:
+      'Adherence and self-efficacy of pregnant women to perform pelvic floor muscle training through a health education application: a feasibility study',
+    autores: 'Angélico C, Dos Santos Sousa AJ, de Godoi Fernandes JG, da Costa Vilela I, Pereira Baldon VS, Driusso P',
+    revista: 'Mhealth. 2025 Mar 14;11:17.',
+    resumo:
+      'Estudo sobre adesão e autoconfiança de gestantes ao fazer exercícios para o assoalho pélvico com a ajuda de um aplicativo educativo.',
+  },
+  {
+    ano: '2023',
+    titulo:
+      'Development and validation of a prototype multimedia application to enhance health education on the pelvic floor muscles among pregnant and puerperal women in Brazil',
+    autores: 'Dos Santos Sousa AJ, de Godoi Fernandes JG, Angélico C, Driusso P',
+    revista: 'Mhealth. 2023 Apr 10;9:14.',
+    resumo:
+      'Pesquisa que resultou em um aplicativo de educação em saúde do assoalho pélvico para gestantes e puérperas.',
+  },
+  {
+    ano: '2021',
+    titulo: 'Reliability of the PERFECT scheme assessed by unidigital and bidigital vaginal palpation',
+    autores: 'da Silva JB, de Godoi Fernandes JG, Caracciolo BR, Zanello SC, Sato TO, Driusso P',
+    revista: 'Int Urogynecol J. 2021 Dec;32(12):3199-3207.',
+    resumo: 'Estudo sobre métodos de avaliação da força dos músculos do assoalho pélvico.',
+  },
+];
+
+const pilares = [
+  {
+    titulo: 'Cuidado personalizado',
+    texto:
+      'Ninguém é igual a ninguém. Monto o plano de tratamento a partir da sua condição, do seu histórico e da sua rotina, e ajusto sempre que preciso.',
+  },
+  {
+    titulo: 'Educação',
+    texto:
+      'Explico o porquê de cada exercício e de cada técnica. Entender o próprio corpo ajuda a seguir o tratamento e a cuidar de si no dia a dia.',
+  },
+  {
+    titulo: 'Autonomia',
+    texto:
+      'Meu objetivo não é só tratar sintomas, mas dar ferramentas para você cuidar da sua saúde com independência e segurança, com estratégias que cabem na sua vida.',
+  },
+];
 
 const About: React.FC = () => {
-  const qualifications = [
-    'Mestrado em Fisioterapia, Universidade de Ciências da Saúde, 2015',
-    'Certificação em Reabilitação do Assoalho Pélvico, 2016',
-    'Aperfeiçoamento em Fisioterapia na Saúde da Mulher, 2018',
-    'Certificada em Cuidados Pré e Pós-Natal, 2019',
-    'Atualização em Ciência e Manejo da Dor, 2020-presente'
-  ];
+  usePageTitle(
+    'Sobre a Jéssica Godoi · Jéssica Godoi Fisioterapia',
+    'Jéssica Godoi, fisioterapeuta graduada pela UFSCar e pós-graduada em Saúde da Mulher pelo CAISM-Unicamp. Fisioterapia pélvica e fisioterapia geriátrica domiciliar em Campinas.'
+  );
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 bg-terracota-800 text-white">
+      {/* Topo */}
+      <section className="container mx-auto px-4 md:px-6 pt-8 pb-12 md:pt-14 md:pb-20 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
+        <div>
+          <Rotulo className="text-vinho mb-4">Sobre mim</Rotulo>
+          <h1 className="text-[40px] md:text-[54px] leading-[1.08] text-vinho-noite mb-6">
+            Olá, eu sou a Jéssica.
+          </h1>
+          <p className="text-xl text-cafe-suave mb-5">
+            Sou fisioterapeuta, graduada pela UFSCar e pós-graduada em Saúde da Mulher pelo CAISM-Unicamp. Minha trajetória une
+            pesquisa científica, atendimento clínico e atualização constante.
+          </p>
+          <p className="text-lg text-cafe-suave mb-8">
+            Atendo mulheres na fisioterapia pélvica, no meu consultório no Cambuí, e idosos na fisioterapia geriátrica domiciliar, no Cambuí e em
+            Sousas. Nos dois cuidados, o que me move é o mesmo: escutar com calma, explicar com clareza e tratar cada pessoa de forma
+            única, com respeito e privacidade.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 items-start">
+            <BotaoWhatsApp placement="about_hero" grande />
+          </div>
+          <p className="text-[15px] text-cafe-suave mt-5">{CREFITO}</p>
+        </div>
+        <div className="max-w-sm w-full mx-auto lg:mr-0 px-3">
+          <FotoArco src={jessicaPerfilImg} alt="Jéssica Godoi, fisioterapeuta" className="aspect-[4/5]" loading="eager" />
+        </div>
+      </section>
+
+      {/* Os dois cuidados */}
+      <section className="pb-12 md:pb-20">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">Sobre a Jéssica Godoi</h1>
-            <p className="text-lg text-white leading-relaxed font-medium">
-              Cuidado especializado em fisioterapia pélvica em Campinas, com ciência, acolhimento e resultados. Atendimento humanizado para mulheres que buscam qualidade de vida e bem-estar.
-            </p>
+          <TituloSecao rotulo="O que eu faço" titulo="Dois cuidados, o mesmo jeito de cuidar" />
+          <div className="grid md:grid-cols-2 gap-6">
+            <Link to="/fisioterapia-pelvica" className="group rounded-card bg-vinho-rose p-7 md:p-9 hover:shadow-[0_10px_28px_rgba(94,31,40,0.14)] transition-shadow">
+              <Rotulo className="text-vinho mb-3">Consultório · Cambuí</Rotulo>
+              <h3 className="text-[28px] text-vinho-noite mb-3">Fisioterapia Pélvica</h3>
+              <p className="text-cafe-suave mb-5">
+                Para mulheres que convivem com dor, incontinência, prolapso ou disfunções sexuais, e na gestação e no pós-parto. Um espaço
+                seguro para falar sobre saúde íntima.
+              </p>
+              <span className="font-bold text-vinho underline underline-offset-[6px] decoration-2">Conhecer <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link to="/fisioterapia-idoso" className="group rounded-card bg-oliva-clara p-7 md:p-9 hover:shadow-[0_10px_28px_rgba(63,61,34,0.14)] transition-shadow">
+              <Rotulo className="text-oliva mb-3">Em casa · Cambuí e Sousas</Rotulo>
+              <h3 className="text-[28px] text-oliva-musgo mb-3">Fisioterapia Geriátrica Domiciliar</h3>
+              <p className="text-cafe-suave mb-5">
+                Para manter a autonomia, prevenir quedas e recuperar movimentos, no conforto e na segurança de casa. Para você ou para quem
+                você cuida.
+              </p>
+              <span className="font-bold text-oliva-musgo underline underline-offset-[6px] decoration-2">Conhecer <span aria-hidden="true">→</span></span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Bio Section */}
-      <section className="py-16 md:py-24">
+      {/* Formação */}
+      <Curva cor="fill-papel" />
+      <section className="bg-papel py-12 md:py-20">
+        <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[1fr_1.3fr] gap-12 items-center">
+          <div className="max-w-sm w-full mx-auto px-3 order-2 lg:order-1">
+            <FotoArco src={jessicaLivrosImg} alt="Jéssica Godoi com livros de fisioterapia" className="aspect-square" moldura="bg-azul-nevoa" />
+          </div>
+          <div className="order-1 lg:order-2">
+            <TituloSecao rotulo="Formação" titulo="Ciência como base do cuidado" />
+            <ul className="space-y-4">
+              {formacao.map((f) => (
+                <li key={f} className="flex items-start gap-3 text-lg">
+                  <span className="mt-1 w-7 h-7 rounded-full bg-vinho text-aveia flex items-center justify-center shrink-0">
+                    <Check size={16} aria-hidden="true" />
+                  </span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <Curva cor="fill-papel" invertida />
+
+      {/* Publicações */}
+      <section className="py-12 md:py-20">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="relative">
-              {/* Prompt para IA: Mulher jovem, profissional de saúde, sorrindo, consultório moderno, tons terrosos e quentes, luz suave, estética clean, fundo desfocado, estilo fotográfico realista, alta resolução. */}
-              <img 
-                src={jessicaPerfilImg} 
-                alt="Foto de perfil da Dra. Jéssica Godoi" 
-                className="rounded-lg shadow-xl object-cover w-full max-w-md mx-auto h-auto border-4 border-terracota-200"
-              />
-              <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-lg shadow-lg max-w-xs border border-terracota-200">
-                <div className="flex items-center justify-center mb-2">
-                  <Award className="text-terracota-600 h-10 w-10" />
-                </div>
-                <p className="font-serif text-lg font-semibold text-center text-gray-800 mb-1">
-                  Fisioterapeuta Especializada
-                </p>
+          <TituloSecao
+            rotulo="Produção científica"
+            titulo="Publicações"
+            texto="Alguns estudos de que participei, sobre educação em saúde e avaliação do assoalho pélvico."
+            corRotulo="text-azul-profundo"
+          />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {publicacoes.map((p) => (
+              <article key={p.titulo} className="bg-papel border border-linha rounded-card p-6 md:p-7 flex flex-col">
+                <span className="self-start rotulo !text-[11px] px-3 py-1.5 rounded-full bg-azul-nevoa text-azul-profundo mb-4">{p.ano}</span>
+                <a href={pubmed(p.titulo)} target="_blank" rel="noopener noreferrer" className="font-serif text-[20px] leading-snug text-cafe hover:text-azul-profundo underline-offset-4 hover:underline mb-3">
+                  {p.titulo}
+                </a>
+                <p className="text-[15px] text-cafe-suave mb-1">{p.autores}</p>
+                <p className="text-[15px] italic text-cafe-suave mb-4">{p.revista}</p>
+                <p className="text-[17px] text-cafe-suave mt-auto">{p.resumo}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pilares */}
+      <section className="pb-12 md:pb-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <TituloSecao rotulo="Minha abordagem" titulo="Três pilares do meu atendimento" centro />
+          <div className="grid gap-5 md:grid-cols-3">
+            {pilares.map((p, i) => (
+              <div key={p.titulo} className="bg-vinho-rose rounded-card p-7">
+                <span className="w-12 h-12 rounded-full bg-vinho text-aveia font-serif text-xl flex items-center justify-center mb-4">{i + 1}</span>
+                <h3 className="text-[23px] text-vinho-noite mb-2">{p.titulo}</h3>
+                <p className="text-cafe-suave">{p.texto}</p>
               </div>
-            </div>
-            
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Chamada */}
+      <section className="pb-16 md:pb-24">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="tex-veludo rounded-[32px] text-aveia px-6 py-12 md:px-14 md:py-14 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
             <div>
-              <SectionTitle 
-                subtitle="Minha História" 
-                title="Dedicada à Saúde Pélvica Feminina"
-              />
-              
-              <p className="text-gray-700 mb-6 leading-relaxed font-medium">
-                Desde cedo, fui inspirada pelo cuidado feminino e pela busca por saúde integral. Minha trajetória une pesquisa científica, atendimento clínico e atualização constante para oferecer fisioterapia pélvica baseada em evidências, com foco em empoderamento e acolhimento. Atuo em Campinas e região, ajudando mulheres a superarem dores, incontinência, prolapso e disfunções sexuais com respeito e privacidade.
-              </p>
-              <p className="text-gray-700 mb-6 leading-relaxed font-medium">
-                Meu compromisso é tratar cada paciente de forma única, promovendo autonomia, bem-estar e qualidade de vida. Aqui, você encontra um espaço seguro para falar sobre saúde íntima, receber orientação clara e conquistar resultados duradouros.
-              </p>
+              <h2 className="text-[28px] md:text-[36px] text-aveia mb-2">Vamos conversar?</h2>
+              <p className="text-aveia/85">Me chama no WhatsApp e tire suas dúvidas antes de agendar.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Qualifications Section */}
-      <section className="py-16 md:py-20 bg-gray-50">
-        <div className="container mx-auto px-4 md:px-6">
-          <SectionTitle 
-            subtitle="Minhas Qualificações" 
-            title="Formação & Certificações em Fisioterapia Pélvica"
-            centered 
-          />
-          <div className="max-w-3xl mx-auto">
-            <ul className="space-y-4 mt-8">
-              <li className="flex items-start bg-white p-4 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <CheckCircle2 className="text-terracota-600 mr-3 h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-800 font-medium">Graduada em Fisioterapia pela UFSCar</span>
-              </li>
-              <li className="flex items-start bg-white p-4 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <CheckCircle2 className="text-terracota-600 mr-3 h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-800 font-medium">Especialista em Saúde da Mulher pelo CAISM-UNICAMP</span>
-              </li>
-              <li className="flex items-start bg-white p-4 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <CheckCircle2 className="text-terracota-600 mr-3 h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-800 font-medium">Certificação em Reabilitação do Assoalho Pélvico</span>
-              </li>
-              <li className="flex items-start bg-white p-4 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <CheckCircle2 className="text-terracota-600 mr-3 h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-800 font-medium">Pesquisadora em saúde da mulher desde 2019</span>
-              </li>
-              <li className="flex items-start bg-white p-4 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <CheckCircle2 className="text-terracota-600 mr-3 h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-800 font-medium">Publicações científicas nacionais e internacionais</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Scientific Publications Section */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <SectionTitle 
-            subtitle="Produção Científica" 
-            title="Publicações em Saúde Pélvica"
-            centered 
-          />
-          <div className="max-w-3xl mx-auto mt-8">
-            <p className="text-gray-800 mb-8 text-base md:text-lg font-medium">
-              Meu trabalho é fundamentado em ciência. Conheça algumas publicações que contribuem para o avanço da fisioterapia pélvica e saúde da mulher.
-            </p>
-            <ul className="space-y-6">
-              <li className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <span className="block text-xs text-gray-500 mb-1 font-semibold uppercase">2025 • Mais recente</span>
-                <Link to="/blog/treinamento-assoalho-pelvico" className="text-terracota-700 font-bold hover:underline text-base md:text-lg">
-                  Adherence and self-efficacy of pregnant women to perform pelvic floor muscle training through a health education application: a feasibility study
-                </Link>
-                <div className="text-gray-700 text-sm mt-1">
-                  Angélico C, Dos Santos Sousa AJ, <b>de Godoi Fernandes JG</b>, da Costa Vilela I, Pereira Baldon VS, Driusso P<br/>
-                  <span className="italic">Mhealth</span>. 2025 Mar 14;11:17.
-                </div>
-                <p className="mt-2 text-gray-800 text-sm">
-                  Estudo sobre adesão e autoconfiança de gestantes ao realizar exercícios para o assoalho pélvico usando um app educativo. Resultados práticos para quem busca saúde feminina baseada em tecnologia e ciência.
-                </p>
-              </li>
-              <li className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <span className="block text-xs text-gray-500 mb-1 font-semibold uppercase">2023</span>
-                <Link to="/blog/breathing-pelvic-floor" className="text-terracota-700 font-bold hover:underline text-base md:text-lg">
-                  Development and validation of a prototype multimedia application to enhance health education on the pelvic floor muscles among pregnant and puerperal women in Brazil
-                </Link>
-                <div className="text-gray-600 text-sm mt-1">
-                  Ana Jéssica Dos Santos Sousa, <b>Jessica Gabriela de Godoi Fernandes</b>, Carolina Angélico, Patricia Driusso<br/>
-                  <span className="italic">Mhealth</span>. 2023 Apr 10:9:14.
-                </div>
-                <p className="mt-2 text-gray-700 text-sm">
-                  Pesquisa que resultou em um aplicativo inovador para educação em saúde do assoalho pélvico, ampliando o acesso à informação de qualidade para gestantes e puérperas.
-                </p>
-              </li>
-              <li className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-terracota-600">
-                <span className="block text-xs text-gray-500 mb-1 font-semibold uppercase">2021</span>
-                <Link to="/blog/fisioterapia-pelvica-campinas" className="text-terracota-700 font-bold hover:underline text-base md:text-lg">
-                  Reliability of the PERFECT scheme assessed by unidigital and bidigital vaginal palpation
-                </Link>
-                <div className="text-gray-600 text-sm mt-1">
-                  Jordana Barbosa da Silva, <b>Jéssica Gabriela de Godoi Fernandes</b>, Bruna Raquel Caracciolo, Sara Campana Zanello, Tatiana de Oliveira Sato, Patricia Driusso<br/>
-                  <span className="italic">Int Urogynecol J</span>. 2021 Dec;32(12):3199-3207.
-                </div>
-                <p className="mt-2 text-gray-700 text-sm">
-                  Estudo sobre métodos de avaliação do assoalho pélvico, referência para profissionais da área e utilizado em protocolos internacionais.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Philosophy Section */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-4xl mx-auto">
-            <SectionTitle 
-              subtitle="Minha Abordagem" 
-              title="Filosofia de Tratamento"
-              centered
-            />
-            
-            <p className="text-gray-600 mb-8 leading-relaxed text-center">
-              Minha filosofia de atendimento se baseia em três pilares: cuidado personalizado, educação e empoderamento. Acredito que cada jornada é única e exige uma abordagem individualizada para atender necessidades e objetivos específicos.
-            </p>
-            
-            <div className="space-y-6 mt-8">
-              <div className="bg-terracota-100 p-6 rounded-lg">
-                <h3 className="font-serif text-xl font-bold text-terracota-800 mb-3">Cuidado Personalizado</h3>
-                <p className="text-gray-700">
-                  Nenhum paciente é igual ao outro, por isso crio planos de tratamento sob medida para sua condição, histórico e estilo de vida. Dedico tempo para entender suas particularidades e adaptar o tratamento conforme necessário.
-                </p>
-              </div>
-              
-              <div className="bg-terracota-100 p-6 rounded-lg">
-                <h3 className="font-serif text-xl font-bold text-terracota-900 mb-3">Educação do Paciente</h3>
-                <p className="text-gray-700">
-                  Conhecimento é poder. Faço questão de educar meus pacientes sobre suas condições e tratamentos, explicando o "porquê" de cada exercício e técnica. Esse entendimento favorece a adesão e melhores resultados.
-                </p>
-              </div>
-              
-              <div className="bg-terracota-100 p-6 rounded-lg">
-                <h3 className="font-serif text-xl font-bold text-terracota-800 mb-3">Autonomia a Longo Prazo</h3>
-                <p className="text-gray-700">
-                  Meu objetivo não é apenas tratar sintomas, mas proporcionar autonomia para que você cuide da sua saúde pélvica de forma independente. Foco em estratégias sustentáveis, que possam ser incorporadas no seu dia a dia, promovendo resultados duradouros e autoconfiança no cuidado com o próprio corpo.
-                </p>
-              </div>
-            </div>
+            <BotaoWhatsApp placement="about_cta" tom="claro" grande />
           </div>
         </div>
       </section>
