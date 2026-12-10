@@ -1,111 +1,103 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Linkedin } from 'lucide-react';
-import Logo from '../ui/Logo';
+import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Linkedin, MessageCircle } from 'lucide-react';
+import {
+  Assinatura,
+  CREFITO,
+  EMAIL,
+  ENDERECO,
+  INSTAGRAM_URL,
+  MAPA_URL,
+  TELEFONE,
+  TELEFONE_LINK,
+  WHATSAPP_URL,
+  captureWhatsApp,
+} from '../ui/brand';
+
+const linkClasse = 'text-aveia/85 hover:text-aveia underline-offset-4 hover:underline transition-colors';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-terracota-800 text-white">
-      <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Column 1: Logo and About */}
-          <div className="space-y-4">
-            <div className="flex items-center">
-              <Logo color="white" />
-              <span className="ml-2 font-serif font-bold text-xl">Jéssica Godoi</span>
+    <footer className="relative mt-auto">
+      <div className="w-full overflow-hidden leading-[0]" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block w-full h-10 md:h-16">
+          <path d="M0 64 C320 8 520 0 720 0 C920 0 1120 8 1440 64 Z" fill="#5E1F28" />
+        </svg>
+      </div>
+      <div className="tex-veludo text-aveia -mt-px">
+        <div className="container mx-auto px-4 md:px-6 pt-8 pb-10 md:pb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-5">
+              <Assinatura claro tamanho={52} />
+              <p className="text-aveia/85 text-[17px] max-w-sm">
+                Fisioterapia pélvica no consultório e fisioterapia domiciliar para idosos, em Campinas.
+              </p>
+              <div className="flex gap-2">
+                {[
+                  { href: INSTAGRAM_URL, label: 'Instagram', Icon: Instagram },
+                  { href: 'https://www.facebook.com/fisiojessicagodoi/', label: 'Facebook', Icon: Facebook },
+                  { href: 'https://linkedin.com/in/jéssicaggodoi', label: 'LinkedIn', Icon: Linkedin },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-11 h-11 rounded-full border border-aveia/30 flex items-center justify-center hover:bg-aveia hover:text-vinho-noite transition-colors"
+                    aria-label={`Jéssica Godoi no ${label}`}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
-            <p className="text-terracota-100 mt-4 text-sm leading-relaxed">
-              Fisioterapia pélvica especializada, focada em melhorar sua qualidade de vida através de tratamentos baseados em evidências, educação e planos de cuidado personalizados.
-            </p>
-            <div className="flex space-x-4 mt-6">
-              <a href="https://www.instagram.com/fisiojessicagodoi/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-terracota-100 transition-colors" aria-label="Siga Jéssica Godoi no Instagram">
-                <Instagram size={20} aria-hidden="true" />
-              </a>
-              <a href="https://www.facebook.com/fisiojessicagodoi/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-terracota-100 transition-colors" aria-label="Siga Jéssica Godoi no Facebook">
-                <Facebook size={20} aria-hidden="true" />
-              </a>
-              <a href="https://linkedin.com/in/jéssicaggodoi" target="_blank" rel="noopener noreferrer" className="text-white hover:text-terracota-100 transition-colors" aria-label="Conecte-se com Jéssica Godoi no LinkedIn">
-                <Linkedin size={20} aria-hidden="true" />
-              </a>
+
+            <div className="lg:col-span-3">
+              <h3 className="font-serif text-xl text-aveia mb-4">Atendimentos</h3>
+              <ul className="space-y-3 text-[17px]">
+                <li><Link to="/fisioterapia-pelvica" className={linkClasse}>Fisioterapia Pélvica</Link></li>
+                <li><Link to="/fisioterapia-idoso" className={linkClasse}>Fisioterapia Domiciliar para Idosos</Link></li>
+                <li><Link to="/blog" className={linkClasse}>Blog</Link></li>
+                <li><Link to="/sobre" className={linkClasse}>Sobre mim</Link></li>
+                <li><Link to="/contato" className={linkClasse}>Contato</Link></li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-5">
+              <h3 className="font-serif text-xl text-aveia mb-4">Contato</h3>
+              <ul className="space-y-4 text-[17px]">
+                <li className="flex items-start gap-3">
+                  <MessageCircle size={20} className="mt-1 shrink-0" aria-hidden="true" />
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClasse} onClick={() => captureWhatsApp('footer')}>
+                    WhatsApp {TELEFONE}
+                  </a>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Phone size={20} className="mt-1 shrink-0" aria-hidden="true" />
+                  <a href={TELEFONE_LINK} className={linkClasse}>{TELEFONE}</a>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail size={20} className="mt-1 shrink-0" aria-hidden="true" />
+                  <a href={`mailto:${EMAIL}`} className={`${linkClasse} break-all`}>{EMAIL}</a>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin size={20} className="mt-1 shrink-0" aria-hidden="true" />
+                  <span>
+                    <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" className={linkClasse}>{ENDERECO}</a>
+                    <span className="block text-aveia/75 text-[16px] mt-1">Atendimento domiciliar no Cambuí e em Sousas</span>
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock size={20} className="mt-1 shrink-0" aria-hidden="true" />
+                  <span className="text-aveia/85">Segunda a Sexta: 8h às 20h</span>
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold mb-4">Links Rápidos</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/" className="text-terracota-100 hover:text-white transition-colors">Início</Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-terracota-100 hover:text-white transition-colors">Sobre</Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-terracota-100 hover:text-white transition-colors">Serviços</Link>
-              </li>
-              <li>
-                <Link to="/blog" className="text-terracota-100 hover:text-white transition-colors">Blog</Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-terracota-100 hover:text-white transition-colors">Contato</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Services */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold mb-4">Serviços</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/services/dor-pelvica" className="text-terracota-100 hover:text-white transition-colors">Dor Pélvica</Link>
-              </li>
-              <li>
-                <Link to="/services/incontinencia" className="text-terracota-100 hover:text-white transition-colors">Incontinência Urinária e Fecal</Link>
-              </li>
-              <li>
-                <Link to="/services/prolapso-pelvico" className="text-terracota-100 hover:text-white transition-colors">Prolapso de Órgãos Pélvicos</Link>
-              </li>
-              <li>
-                <Link to="/services/disfuncao-sexual" className="text-terracota-100 hover:text-white transition-colors">Disfunções Sexuais Femininas</Link>
-              </li>
-              <li>
-                <Link to="/fisioterapia-idoso" className="text-terracota-100 hover:text-white transition-colors">Fisioterapia para Idosos</Link>
-              </li>
-              <li>
-                <Link to="/services/atendimento-domiciliar" className="text-terracota-100 hover:text-white transition-colors">Atendimento Domiciliar</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact Information */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold mb-4">Contato</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start">
-                <MapPin size={18} className="mr-2 mt-1 flex-shrink-0 text-terracota-700" />
-                <span className="text-terracota-100">Rua Doutor Souza Lima, 139 - Cambuí, Campinas/SP</span>
-              </li>
-              <li className="flex items-center">
-                <Phone size={18} className="mr-2 flex-shrink-0 text-terracota-700" />
-                <a href="tel:+5519996229571" className="text-terracota-100 hover:text-white transition-colors">(19) 99622-9571</a>
-              </li>
-              <li className="flex items-center">
-                <Mail size={18} className="mr-2 flex-shrink-0 text-terracota-700" />
-                <a href="mailto:fisiojessicagodoi@gmail.com" className="text-terracota-100 hover:text-white transition-colors">fisiojessicagodoi@gmail.com</a>
-              </li>
-              <li className="flex items-center">
-                <Clock size={18} className="mr-2 flex-shrink-0 text-terracota-700" />
-                <span className="text-terracota-100">Segunda a Sexta: 8h às 20h</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-terracota-800 mt-10 pt-6 text-center md:flex md:justify-between md:text-left">
-          <p className="text-terracota-700 text-sm">© {new Date().getFullYear()} Jéssica Godoi. Todos direitos reservados.</p>
-          <div className="mt-3 md:mt-0">
-            <Link to="/privacy-policy" className="text-terracota-700 text-sm hover:text-white transition-colors mr-4">Política de Privacidade</Link>
-            <Link to="/terms-of-service" className="text-terracota-700 text-sm hover:text-white transition-colors">Termos de Serviço</Link>
+          <div className="border-t border-aveia/20 mt-10 pt-6 text-[15px] text-aveia/75 flex flex-col md:flex-row gap-2 md:justify-between">
+            <p>© {new Date().getFullYear()} Jéssica Godoi · Fisioterapeuta · {CREFITO}</p>
+            <p>Fisioterapeuta pós-graduada em saúde da mulher</p>
           </div>
         </div>
       </div>
