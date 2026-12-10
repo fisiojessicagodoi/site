@@ -53,8 +53,8 @@ const Sinal = ({ icon: Icon, children }) => (
 
 export default function FisioDomiciliarIdosos() {
   usePageTitle(
-    "Fisioterapia Domiciliar para Idosos no Cambuí e em Sousas · Jéssica Godoi Fisioterapia",
-    "Fisioterapia domiciliar para idosos no Cambuí e em Sousas, Campinas: prevenção de quedas, equilíbrio, força e recuperação após internação, no conforto de casa."
+    "Fisioterapia Geriátrica Domiciliar no Cambuí e em Sousas · Jéssica Godoi Fisioterapia",
+    "Fisioterapia geriátrica domiciliar no Cambuí e em Sousas, Campinas: prevenção de quedas, equilíbrio, força e recuperação após internação, no conforto de casa."
   );
 
   return (
@@ -64,10 +64,10 @@ export default function FisioDomiciliarIdosos() {
       <section className="tex-veludo-oliva text-aveia pt-12 pb-16 md:pt-16 md:pb-24">
         <div className="max-w-6xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <Rotulo className="text-oliva-clara mb-4">Fisioterapia domiciliar · Cambuí e Sousas</Rotulo>
+            <Rotulo className="text-oliva-clara mb-4">Fisioterapia geriátrica domiciliar · Cambuí e Sousas</Rotulo>
             <h1 className="text-4xl md:text-6xl font-semibold leading-[1.05] mb-6 text-aveia">Fisioterapia no conforto de casa</h1>
             <p className="text-xl leading-relaxed text-aveia mb-8 max-w-xl">
-              Atendimento domiciliar para idosos, com avaliação completa e um plano feito para a sua rotina e a sua casa, ou de quem você cuida.
+              Fisioterapia geriátrica em casa, com avaliação completa e um plano feito para a sua rotina e a sua casa, ou de quem você cuida.
             </p>
             <div className="flex flex-wrap gap-4 items-center">
               <BotaoWhatsApp placement="idosos_hero" tom="claro" grande evento="whatsapp" className="!text-oliva-musgo">
@@ -199,7 +199,7 @@ export default function FisioDomiciliarIdosos() {
           <h2 className="text-3xl md:text-4xl font-semibold text-oliva-musgo leading-tight">Jéssica Godoi</h2>
           <div className="w-14 h-[3px] rounded bg-vinho my-5" aria-hidden="true"></div>
           <p className="text-lg leading-relaxed mb-6">
-            Sou fisioterapeuta, pós-graduada em Saúde da Mulher pela Unicamp, e tenho experiência com idosos. Faço atendimentos domiciliares com acolhimento, escuta e respeito ao tempo e às necessidades de cada pessoa.
+            Sou fisioterapeuta, pós-graduada em Saúde da Mulher pela Unicamp, e atuo na fisioterapia geriátrica. Faço atendimentos domiciliares com acolhimento, escuta e respeito ao tempo e às necessidades de cada pessoa.
           </p>
           <ul className="space-y-3">
             {["Atendimento humanizado e individual", "Plano de tratamento feito para a casa do paciente", "Família incluída no cuidado"].map((t) => (

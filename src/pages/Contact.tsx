@@ -24,7 +24,7 @@ const Item: React.FC<{ icone: React.ReactNode; titulo: string; children: React.R
 const Contact: React.FC = () => {
   usePageTitle(
     'Contato · Jéssica Godoi Fisioterapia',
-    'Agende pelo WhatsApp (19) 99622-9571. Consultório no Cambuí, Campinas, e atendimento domiciliar no Cambuí e em Sousas.'
+    'Agende pelo WhatsApp (19) 99622-9571. Consultório no Cambuí, Campinas, e fisioterapia geriátrica domiciliar no Cambuí e em Sousas.'
   );
 
   return (
@@ -54,12 +54,12 @@ const Contact: React.FC = () => {
             <Item icone={<MapPin size={22} aria-hidden="true" />} titulo="Consultório (fisioterapia pélvica)">
               <a href={MAPA_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{ENDERECO}</a>
             </Item>
-            <Item icone={<Home size={22} aria-hidden="true" />} titulo="Atendimento domiciliar">
-              Atendimento domiciliar no Cambuí e em Sousas.
+            <Item icone={<Home size={22} aria-hidden="true" />} titulo="Fisioterapia geriátrica domiciliar">
+              Atendimento em casa no Cambuí e em Sousas.
             </Item>
             <Item icone={<Clock size={22} aria-hidden="true" />} titulo="Horário de atendimento">
               <p>Segunda a Sexta: 8h às 20h</p>
-              <p>Sábado: 10h às 14h</p>
+              <p>Sábado e domingo: fechado</p>
             </Item>
           </div>
           <div className="arco overflow-hidden border border-linha bg-papel min-h-[420px]">

@@ -27,8 +27,8 @@ const passos = [
 
 const Home: React.FC = () => {
   usePageTitle(
-    'Jéssica Godoi · Fisioterapia Pélvica e Domiciliar em Campinas',
-    'Fisioterapia pélvica para mulheres no Cambuí e fisioterapia domiciliar para idosos no Cambuí e em Sousas, Campinas. Jéssica Godoi, fisioterapeuta pós-graduada, CREFITO-3/368575-F.'
+    'Jéssica Godoi · Fisioterapia Pélvica e Geriátrica em Campinas',
+    'Fisioterapia pélvica para mulheres no Cambuí e fisioterapia geriátrica domiciliar no Cambuí e em Sousas, Campinas. Jéssica Godoi, fisioterapeuta pós-graduada, CREFITO-3/368575-F.'
   );
 
   const recentes = [...artigos].sort((a, b) => dataNum(b.date) - dataNum(a.date)).slice(0, 3);
@@ -51,7 +51,7 @@ const Home: React.FC = () => {
             </h1>
             <p className="text-xl text-cafe-suave mb-8 max-w-2xl">
               Sou a Jéssica Godoi, fisioterapeuta pós-graduada em saúde da mulher. Cuido de mulheres na fisioterapia pélvica, no meu
-              consultório no Cambuí, e de idosos na casa deles, no Cambuí e em Sousas.
+              consultório no Cambuí, e de idosos na fisioterapia geriátrica, na casa deles, no Cambuí e em Sousas.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <BotaoWhatsApp placement="hero" grande />
@@ -119,7 +119,7 @@ const Home: React.FC = () => {
               </div>
               <div className="p-6 md:p-8 flex flex-col flex-grow">
                 <Rotulo className="text-oliva mb-3">Em casa · Cambuí e Sousas</Rotulo>
-                <h3 className="text-[30px] md:text-[34px] leading-tight text-oliva-musgo mb-3">Fisioterapia Domiciliar para Idosos</h3>
+                <h3 className="text-[30px] md:text-[34px] leading-tight text-oliva-musgo mb-3">Fisioterapia Geriátrica Domiciliar</h3>
                 <p className="text-cafe-suave mb-6 flex-grow">
                   Para manter a autonomia, prevenir quedas e recuperar movimentos depois de uma internação, sem sair de casa. Para você ou
                   para quem você cuida.

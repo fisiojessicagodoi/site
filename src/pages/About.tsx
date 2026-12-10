@@ -72,7 +72,7 @@ const pilares = [
 const About: React.FC = () => {
   usePageTitle(
     'Sobre a Jéssica Godoi · Jéssica Godoi Fisioterapia',
-    'Jéssica Godoi, fisioterapeuta graduada pela UFSCar e pós-graduada em Saúde da Mulher pelo CAISM-Unicamp. Fisioterapia pélvica e domiciliar para idosos em Campinas.'
+    'Jéssica Godoi, fisioterapeuta graduada pela UFSCar e pós-graduada em Saúde da Mulher pelo CAISM-Unicamp. Fisioterapia pélvica e fisioterapia geriátrica domiciliar em Campinas.'
   );
 
   return (
@@ -89,7 +89,7 @@ const About: React.FC = () => {
             pesquisa científica, atendimento clínico e atualização constante.
           </p>
           <p className="text-lg text-cafe-suave mb-8">
-            Atendo mulheres na fisioterapia pélvica, no meu consultório no Cambuí, e idosos na fisioterapia domiciliar, no Cambuí e em
+            Atendo mulheres na fisioterapia pélvica, no meu consultório no Cambuí, e idosos na fisioterapia geriátrica domiciliar, no Cambuí e em
             Sousas. Nos dois cuidados, o que me move é o mesmo: escutar com calma, explicar com clareza e tratar cada pessoa de forma
             única, com respeito e privacidade.
           </p>
@@ -119,7 +119,7 @@ const About: React.FC = () => {
             </Link>
             <Link to="/fisioterapia-idoso" className="group rounded-card bg-oliva-clara p-7 md:p-9 hover:shadow-[0_10px_28px_rgba(63,61,34,0.14)] transition-shadow">
               <Rotulo className="text-oliva mb-3">Em casa · Cambuí e Sousas</Rotulo>
-              <h3 className="text-[28px] text-oliva-musgo mb-3">Fisioterapia Domiciliar para Idosos</h3>
+              <h3 className="text-[28px] text-oliva-musgo mb-3">Fisioterapia Geriátrica Domiciliar</h3>
               <p className="text-cafe-suave mb-5">
                 Para manter a autonomia, prevenir quedas e recuperar movimentos, no conforto e na segurança de casa. Para você ou para quem
                 você cuida.
