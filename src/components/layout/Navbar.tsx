@@ -16,7 +16,7 @@ const TextoRola: React.FC<{ children: string }> = ({ children }) => (
   </span>
 );
 
-const estiloLink = 'text-[12.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors';
+const estiloLink = 'inline-flex items-center leading-none text-[12.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors';
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -81,7 +81,7 @@ const Navbar: React.FC = () => {
             <NavLink to="/" end className={classeLink}>
               <TextoRola>Início</TextoRola>
             </NavLink>
-            <div className="relative" onMouseEnter={abrirSub} onMouseLeave={fecharSub}>
+            <div className="relative flex items-center" onMouseEnter={abrirSub} onMouseLeave={fecharSub}>
               <button
                 type="button"
                 className={`${estiloLink} inline-flex items-center gap-2 ${
