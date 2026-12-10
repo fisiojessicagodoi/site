@@ -12,7 +12,7 @@ const destaques = [
 
 /** Bloco "Quem cuida" da página inicial. */
 const About: React.FC = () => (
-  <section className="py-14 md:py-24">
+  <section className="py-20 md:py-32">
     <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-16 items-center">
       <div className="max-w-sm w-full mx-auto px-3">
         <FotoArco src={profileImg} alt="Jéssica Godoi, fisioterapeuta" className="aspect-[4/5]" />
