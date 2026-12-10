@@ -42,7 +42,7 @@ const Blog: React.FC = () => {
       <section className="bg-azul-nevoa">
         <div className="container mx-auto px-4 md:px-6 pt-10 pb-14 md:pt-16 md:pb-20 text-center">
           <Rotulo className="text-azul-profundo mb-4">Conteúdo que ensina</Rotulo>
-          <h1 className="text-[40px] md:text-[54px] leading-tight text-cafe mb-5">Blog</h1>
+          <h1 className="text-[42px] md:text-[72px] leading-[1.0] text-cafe mb-5">Blog</h1>
           <p className="text-xl text-cafe-suave max-w-2xl mx-auto">
             Artigos escritos pela fisioterapeuta Jéssica Godoi, em linguagem simples e com as referências científicas de cada tema.
           </p>

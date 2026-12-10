@@ -1,28 +1,103 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroImg from '../assets/jessica-livros.jpg.webp';
+import perfilImg from '../assets/jessica-perfil.jpg.webp';
 import pelvicaImg from '../assets/dor-pelvica.webp';
 import idososImg from '../assets/fisioterapia-idoso-1.webp';
-import About from '../components/sections/About';
+import retratoImg from '../assets/profile.webp';
+import formandaImg from '../assets/jessica-formanda2.jpg.webp';
 import BlogCard from '../components/ui/BlogCard';
 import Logo from '../components/ui/Logo';
 import { artigos } from './ArticleDetail';
+import { servicosPelvicos } from './Services';
 import { dataNum } from '../lib/datas';
 import {
   BotaoWhatsApp,
   CREFITO,
-  Curva,
-  FotoArco,
   LinkTexto,
   Rotulo,
   TituloSecao,
+  WHATSAPP_URL,
+  captureAppointment,
   usePageTitle,
 } from '../components/ui/brand';
 
+/** Botão em pílula com seta num círculo (estilo editorial). */
+const BotaoSeta: React.FC<{
+  href?: string;
+  to?: string;
+  children: React.ReactNode;
+  tom?: 'vinho' | 'oliva' | 'claro';
+  onClick?: () => void;
+}> = ({ href, to, children, tom = 'vinho', onClick }) => {
+  const cores =
+    tom === 'claro'
+      ? 'bg-aveia text-cafe hover:bg-papel'
+      : tom === 'oliva'
+        ? 'bg-oliva text-aveia hover:bg-oliva-musgo'
+        : 'bg-vinho text-aveia hover:bg-vinho-noite';
+  const circulo = tom === 'claro' ? 'bg-vinho text-aveia' : 'bg-aveia/15 text-aveia';
+  const classe = `group inline-flex items-center gap-4 rounded-full font-bold pl-7 pr-2 min-h-[56px] text-[17px] transition-colors ${cores}`;
+  const conteudo = (
+    <>
+      {children}
+      <span
+        className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 ${circulo}`}
+        aria-hidden="true"
+      >
+        →
+      </span>
+    </>
+  );
+  if (to) {
+    return (
+      <Link to={to} className={classe} onClick={onClick}>
+        {conteudo}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={classe} onClick={onClick}>
+      {conteudo}
+    </a>
+  );
+};
+
+const fases = [
+  { nome: 'Gestação e pós-parto', to: '/fisioterapia-pelvica', area: 'pelvica' },
+  { nome: 'Escape de urina e intestino', to: '/fisioterapia-pelvica/incontinencia', area: 'pelvica' },
+  { nome: 'Dor na relação e vaginismo', to: '/fisioterapia-pelvica/disfuncao-sexual', area: 'pelvica' },
+  { nome: 'Prolapso pélvico', to: '/fisioterapia-pelvica/prolapso-pelvico', area: 'pelvica' },
+  { nome: 'Idosos: equilíbrio, quedas e autonomia', to: '/fisioterapia-idoso', area: 'geriatria' },
+];
+
+const cuidadosGeriatria = [
+  {
+    titulo: 'Prevenção de quedas e equilíbrio',
+    texto: 'Avaliação do equilíbrio e da casa, exercícios e ajustes simples no dia a dia para andar com mais segurança.',
+  },
+  {
+    titulo: 'Recuperação após internação ou cirurgia',
+    texto: 'Retomar força e movimentos depois de um período de cama, no ritmo de cada pessoa e sem sair de casa.',
+  },
+  {
+    titulo: 'Força, mobilidade e autonomia',
+    texto: 'Exercícios para levantar, caminhar e fazer as atividades do dia com mais independência.',
+  },
+];
+
 const passos = [
-  'Você chama no WhatsApp e conta o que está sentindo.',
-  'Na primeira consulta, faço uma avaliação completa e explico tudo com calma.',
-  'Montamos, junto com você, um plano de tratamento com objetivos claros.',
+  { titulo: 'O primeiro contato', texto: 'Você chama no WhatsApp e conta o que está sentindo. Eu tiro as dúvidas antes de qualquer agendamento.' },
+  { titulo: 'A avaliação', texto: 'Na primeira consulta, escuto com calma, faço uma avaliação completa e explico tudo o que encontrei.' },
+  { titulo: 'O plano', texto: 'Montamos juntos um plano de tratamento com objetivos claros e que caiba na sua rotina.' },
+];
+
+const galeria = [
+  { src: perfilImg, alt: 'Jéssica Godoi sorrindo, segurando um livro' },
+  { src: pelvicaImg, alt: '' },
+  { src: retratoImg, alt: 'Jéssica Godoi, fisioterapeuta' },
+  { src: idososImg, alt: '' },
+  { src: formandaImg, alt: 'Jéssica Godoi na formatura' },
 ];
 
 const Home: React.FC = () => {
@@ -30,143 +105,278 @@ const Home: React.FC = () => {
     'Jéssica Godoi · Fisioterapia Pélvica e Geriátrica em Campinas',
     'Fisioterapia pélvica para mulheres no Cambuí e fisioterapia geriátrica domiciliar no Cambuí e em Sousas, Campinas. Jéssica Godoi, fisioterapeuta pós-graduada, CREFITO-3/368575-F.'
   );
-
+  const [aba, setAba] = useState<'pelvica' | 'geriatria'>('pelvica');
   const recentes = [...artigos].sort((a, b) => dataNum(b.date) - dataNum(a.date)).slice(0, 3);
+  const pelvicos = servicosPelvicos.filter((s) => s.id !== 'atendimento-domiciliar');
 
   return (
     <div>
-      {/* 1. Topo */}
-      <section className="relative overflow-hidden">
-        <Logo
-          size={620}
-          strokeWidth={1}
-          title=""
-          className="absolute -left-40 -bottom-40 text-vinho/[0.06] hidden lg:block pointer-events-none"
-        />
-        <div className="container mx-auto px-4 md:px-6 pt-8 pb-14 md:pt-14 md:pb-24 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center relative">
-          <div className="animate-slideUp">
-            <Rotulo className="text-vinho mb-5">Fisioterapia · Campinas</Rotulo>
-            <h1 className="text-[40px] md:text-[58px] leading-[1.06] text-vinho-noite mb-6">
-              Fisioterapia que acolhe, no consultório e em casa.
+      {/* 1. Topo: título grande à esquerda, foto até a borda à direita */}
+      <section className="relative lg:min-h-[100svh] flex items-center overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6 pt-32 md:pt-40 pb-10 lg:pb-24 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center w-full">
+          <div className="relative z-10">
+            <Rotulo className="text-vinho mb-7">Fisioterapia · Campinas</Rotulo>
+            <h1 className="text-[46px] sm:text-[60px] md:text-[78px] xl:text-[92px] leading-[0.98] text-vinho-noite mb-8">
+              Seu corpo merece ser <em>ouvido</em>, em cada fase da vida.
             </h1>
-            <p className="text-xl text-cafe-suave mb-8 max-w-2xl">
-              Sou a Jéssica Godoi, fisioterapeuta pós-graduada em saúde da mulher. Cuido de mulheres na fisioterapia pélvica, no meu
-              consultório no Cambuí, e de idosos na fisioterapia geriátrica, na casa deles, no Cambuí e em Sousas.
+            <p className="text-lg md:text-xl text-cafe-suave mb-10 max-w-xl">
+              Fisioterapia pélvica para mulheres, no consultório no Cambuí. Fisioterapia geriátrica (domiciliar), na casa de quem você
+              cuida, no Cambuí e em Sousas.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <BotaoWhatsApp placement="hero" grande />
-              <a
-                href="#atendimentos"
-                className="inline-flex items-center justify-center rounded-full font-bold min-h-[52px] px-8 py-4 text-lg border-2 border-vinho text-vinho hover:bg-vinho hover:text-aveia transition-colors"
-              >
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <BotaoSeta href={WHATSAPP_URL} onClick={() => captureAppointment('hero')}>
+                Agendar pelo WhatsApp
+              </BotaoSeta>
+              <a href="#cuidados" className="font-bold text-vinho underline decoration-1 underline-offset-[8px] min-h-[44px] inline-flex items-center">
                 Conhecer os atendimentos
               </a>
             </div>
-            <p className="text-[15px] text-cafe-suave mt-6">{CREFITO}</p>
+            <p className="text-[15px] text-cafe-suave mt-10">
+              Pós-graduada em Saúde da Mulher · CAISM-Unicamp &nbsp;·&nbsp; {CREFITO}
+            </p>
           </div>
-          <div className="max-w-md w-full mx-auto lg:mr-0 px-3">
-            <FotoArco
+          <div className="lg:hidden">
+            <img
               src={heroImg}
               alt="Jéssica Godoi, fisioterapeuta, sorrindo com livros de fisioterapia"
-              className="aspect-[4/5]"
-              imgClassName="object-[50%_30%]"
+              className="w-full aspect-[4/5] object-cover object-[45%_30%] rounded-t-[999px] rounded-b-[28px]"
               loading="eager"
             />
           </div>
         </div>
+        <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-[44%]">
+          <img
+            src={heroImg}
+            alt="Jéssica Godoi, fisioterapeuta, sorrindo com livros de fisioterapia"
+            className="w-full h-full object-cover object-[42%_40%] rounded-bl-[260px]"
+            loading="eager"
+          />
+        </div>
       </section>
 
-      {/* 2. Duas portas */}
-      <section id="atendimentos" className="pb-14 md:pb-24 scroll-mt-28">
-        <div className="container mx-auto px-4 md:px-6">
-          <TituloSecao
-            rotulo="Atendimentos"
-            titulo="Dois cuidados, o mesmo acolhimento"
-            texto="Escolha a porta certa para você ou para quem você cuida."
-            centro
-          />
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-            <Link
-              to="/fisioterapia-pelvica"
-              className="group flex flex-col rounded-[28px] bg-vinho-rose overflow-hidden hover:shadow-[0_14px_34px_rgba(94,31,40,0.16)] transition-shadow"
-            >
-              <div className="px-6 pt-6 md:px-8 md:pt-8">
-                <div className="arco overflow-hidden aspect-[16/10] bg-vinho/10">
-                  <img src={pelvicaImg} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-                </div>
-              </div>
-              <div className="p-6 md:p-8 flex flex-col flex-grow">
-                <Rotulo className="text-vinho mb-3">Consultório · Cambuí</Rotulo>
-                <h3 className="text-[30px] md:text-[34px] leading-tight text-vinho-noite mb-3">Fisioterapia Pélvica</h3>
-                <p className="text-cafe-suave mb-6 flex-grow">
-                  Para mulheres com escape de urina, dor na relação, dor pélvica, prolapso, ou na gestação e no pós-parto. Um espaço seguro
-                  para falar do que muitas vezes não se fala.
-                </p>
-                <span className="self-start inline-flex items-center gap-2 rounded-full bg-vinho text-aveia font-bold px-6 min-h-[52px] group-hover:bg-vinho-noite transition-colors">
-                  Conhecer a fisioterapia pélvica <span aria-hidden="true">→</span>
-                </span>
-              </div>
-            </Link>
+      {/* 2. Sobre: faixa de fotos + texto + marcos */}
+      <section className="py-20 md:py-32" aria-label="Sobre">
+        <div className="faixa-fotos flex gap-4 md:gap-5 overflow-x-auto snap-x px-4 md:px-6 xl:px-[max(1.5rem,calc((100vw-1280px)/2+1.5rem))]" data-sem-revelar>
+          {galeria.map((f, i) => (
+            <img
+              key={i}
+              src={f.src}
+              alt={f.alt}
+              loading="lazy"
+              className="snap-start shrink-0 h-[280px] md:h-[380px] w-[230px] md:w-[400px] object-cover rounded-[22px]"
+            />
+          ))}
+        </div>
+        <div className="container mx-auto px-4 md:px-6 mt-16 md:mt-24 grid lg:grid-cols-[1.4fr_1fr] gap-14 lg:gap-24">
+          <div data-revelar>
+            <Rotulo className="text-vinho mb-6">Sobre</Rotulo>
+            <p className="font-serif text-[26px] md:text-[34px] leading-[1.3] text-cafe" style={{ fontWeight: 360 }}>
+              Sou a Jéssica Godoi. Uno <em>ciência</em>, escuta e um cuidado sem pressa. Cada atendimento é pensado para a sua história,
+              o seu corpo e o seu momento de vida.
+            </p>
+            <div className="mt-10">
+              <LinkTexto to="/sobre" className="text-vinho">Conhecer minha trajetória</LinkTexto>
+            </div>
+          </div>
+          <dl className="grid gap-10 content-start">
+            <div className="border-t border-linha pt-6">
+              <dt className="font-serif italic text-[52px] md:text-[64px] leading-none text-vinho">2019</dt>
+              <dd className="mt-3 text-cafe-suave">ano em que comecei a pesquisar saúde da mulher, com publicações científicas</dd>
+            </div>
+            <div className="border-t border-linha pt-6">
+              <dt className="font-serif italic text-[52px] md:text-[64px] leading-none text-vinho">CAISM</dt>
+              <dd className="mt-3 text-cafe-suave">pós-graduação em Saúde da Mulher pela Unicamp, depois da graduação na UFSCar</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-            <Link
-              to="/fisioterapia-idoso"
-              className="group flex flex-col rounded-[28px] bg-oliva-clara overflow-hidden hover:shadow-[0_14px_34px_rgba(63,61,34,0.16)] transition-shadow"
-            >
-              <div className="px-6 pt-6 md:px-8 md:pt-8">
-                <div className="arco overflow-hidden aspect-[16/10] bg-oliva/10">
-                  <img src={idososImg} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-                </div>
-              </div>
-              <div className="p-6 md:p-8 flex flex-col flex-grow">
-                <Rotulo className="text-oliva mb-3">Em casa · Cambuí e Sousas</Rotulo>
-                <h3 className="text-[30px] md:text-[34px] leading-tight text-oliva-musgo mb-3">Fisioterapia Geriátrica Domiciliar</h3>
-                <p className="text-cafe-suave mb-6 flex-grow">
-                  Para manter a autonomia, prevenir quedas e recuperar movimentos depois de uma internação, sem sair de casa. Para você ou
-                  para quem você cuida.
-                </p>
-                <span className="self-start inline-flex items-center gap-2 rounded-full bg-oliva text-aveia font-bold px-6 min-h-[52px] group-hover:bg-oliva-musgo transition-colors">
-                  Conhecer o atendimento em casa <span aria-hidden="true">→</span>
-                </span>
-              </div>
-            </Link>
+      {/* 3. Para cada fase da vida: faixa rosé de ponta a ponta */}
+      <section className="relative bg-vinho-rose overflow-hidden py-20 md:py-32">
+        <Logo size={720} strokeWidth={0.8} title="" className="absolute -right-40 -bottom-56 text-vinho/[0.07] pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-6 relative grid lg:grid-cols-[1fr_1.1fr] gap-14 lg:gap-24 items-start">
+          <div>
+            <Rotulo className="text-vinho mb-6">Para quem é</Rotulo>
+            <h2 className="text-[42px] md:text-[64px] leading-[1.02] text-vinho-noite mb-10">
+              Cuidado para cada <em>fase da vida</em>
+            </h2>
+            <BotaoSeta href={WHATSAPP_URL} onClick={() => captureAppointment('home_fases')}>
+              Agendar avaliação
+            </BotaoSeta>
+          </div>
+          <ul className="border-t border-vinho/20">
+            {fases.map((f) => (
+              <li key={f.nome} className="border-b border-vinho/20" data-revelar>
+                <Link
+                  to={f.to}
+                  className={`group flex items-center justify-between gap-6 py-6 md:py-7 font-serif text-[24px] md:text-[30px] leading-tight transition-colors ${
+                    f.area === 'geriatria' ? 'text-oliva-musgo hover:text-oliva' : 'text-vinho-noite hover:text-vinho'
+                  }`}
+                  style={{ fontWeight: 380 }}
+                >
+                  {f.nome}
+                  <span className="font-sans text-xl transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4. Cuidados, com abas */}
+      <section id="cuidados" className="py-20 md:py-32 scroll-mt-28">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 md:mb-16">
+            <TituloSecao
+              rotulo="Dois cuidados, o mesmo acolhimento"
+              titulo={
+                <>
+                  Atendimentos
+                </>
+              }
+              className="!mb-0"
+            />
+            <div className="flex flex-wrap gap-3" role="tablist" aria-label="Escolha a área">
+              {(
+                [
+                  ['pelvica', 'Fisioterapia Pélvica'],
+                  ['geriatria', 'Fisioterapia Geriátrica (domiciliar)'],
+                ] as const
+              ).map(([id, nome]) => (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={aba === id}
+                  onClick={() => setAba(id)}
+                  className={`rounded-[14px] px-5 min-h-[52px] font-bold text-[16px] border transition-colors ${
+                    aba === id
+                      ? id === 'geriatria'
+                        ? 'bg-oliva text-aveia border-oliva'
+                        : 'bg-vinho text-aveia border-vinho'
+                      : 'bg-papel text-cafe-suave border-linha hover:border-cafe-suave'
+                  }`}
+                >
+                  {nome}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {aba === 'pelvica' ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-sem-revelar>
+              {pelvicos.map((s) => (
+                <Link
+                  key={s.id}
+                  to={`/fisioterapia-pelvica/${s.id}`}
+                  className="group bg-papel border border-linha rounded-[22px] p-7 flex flex-col hover:border-vinho/40 hover:shadow-[0_14px_34px_rgba(94,31,40,0.10)] transition-all"
+                >
+                  <span className="w-11 h-11 rounded-xl bg-vinho-rose text-vinho flex items-center justify-center mb-8">
+                    <Logo size={26} />
+                  </span>
+                  <h3 className="rotulo !text-[14px] !tracking-[0.14em] text-vinho mb-4">{s.title}</h3>
+                  <p className="text-[17px] text-cafe-suave line-clamp-4 flex-grow">{s.description}</p>
+                  <span className="mt-6 font-bold text-vinho inline-flex items-center gap-2">
+                    Saiba mais <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-3 gap-5" data-sem-revelar>
+              {cuidadosGeriatria.map((c) => (
+                <Link
+                  key={c.titulo}
+                  to="/fisioterapia-idoso"
+                  className="group bg-papel border border-linha rounded-[22px] p-7 flex flex-col hover:border-oliva/40 hover:shadow-[0_14px_34px_rgba(63,61,34,0.10)] transition-all"
+                >
+                  <span className="w-11 h-11 rounded-xl bg-oliva-clara text-oliva flex items-center justify-center mb-8">
+                    <Logo size={26} />
+                  </span>
+                  <h3 className="rotulo !text-[14px] !tracking-[0.14em] text-oliva-musgo mb-4">{c.titulo}</h3>
+                  <p className="text-[17px] text-cafe-suave flex-grow">{c.texto}</p>
+                  <span className="mt-6 font-bold text-oliva-musgo inline-flex items-center gap-2">
+                    Saiba mais <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 5. Foto de ponta a ponta com reflexão */}
+      <section className="relative min-h-[640px] flex items-end md:items-center overflow-hidden">
+        <img src={pelvicaImg} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-left" />
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{ background: 'linear-gradient(180deg, rgba(62,15,23,0) 0%, rgba(62,15,23,0.55) 35%, rgba(62,15,23,0.95) 70%)' }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 hidden md:block"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(62,15,23,0.05) 0%, rgba(62,15,23,0.35) 45%, rgba(62,15,23,0.88) 75%, rgba(62,15,23,0.94) 100%)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="container mx-auto px-4 md:px-6 relative py-16">
+          <div className="md:ml-auto md:max-w-[480px] text-aveia" data-revelar>
+            <p className="font-serif text-[28px] md:text-[36px] leading-[1.2] mb-6" style={{ fontWeight: 360 }}>
+              Muita coisa que parece “normal” <em>tem tratamento</em>.
+            </p>
+            <p className="text-lg text-aveia/85 mb-8">
+              Escape de urina, dor na relação, peso na vagina. São queixas comuns e cercadas de vergonha. Aqui, a gente fala disso com
+              calma, sem julgamento e com base em evidências.
+            </p>
+            <BotaoSeta to="/fisioterapia-pelvica" tom="claro">
+              Conhecer a fisioterapia pélvica
+            </BotaoSeta>
           </div>
         </div>
       </section>
 
-      {/* 3. Quem cuida */}
-      <Curva cor="fill-papel" />
-      <div className="bg-papel">
-        <About />
-      </div>
-      <Curva cor="fill-papel" invertida />
-
-      {/* 4. Como funciona */}
-      <section className="py-14 md:py-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <TituloSecao rotulo="Como funciona" titulo="Do primeiro contato ao plano de tratamento" centro />
-          <ol className="grid gap-5 md:grid-cols-3 max-w-5xl mx-auto">
+      {/* 6. Como funciona */}
+      <section className="py-20 md:py-32">
+        <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-24">
+          <TituloSecao
+            rotulo="Como funciona"
+            titulo={
+              <>
+                Do primeiro contato ao <em>plano de tratamento</em>
+              </>
+            }
+          />
+          <ol className="border-t border-linha">
             {passos.map((p, i) => (
-              <li key={p} className="bg-papel border border-linha rounded-card p-7 flex flex-col items-center text-center gap-4">
-                <span className="w-14 h-14 rounded-full bg-vinho-rose text-vinho font-serif text-2xl flex items-center justify-center">
-                  {i + 1}
-                </span>
-                <p className="text-lg">{p}</p>
+              <li key={p.titulo} className="grid grid-cols-[72px_1fr] md:grid-cols-[110px_1fr] gap-4 py-8 border-b border-linha">
+                <span className="font-serif italic text-[40px] md:text-[52px] leading-none text-vinho">0{i + 1}</span>
+                <div>
+                  <h3 className="text-[22px] md:text-[26px] text-cafe mb-2">{p.titulo}</h3>
+                  <p className="text-cafe-suave">{p.texto}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 5. Conteúdo que ensina */}
-      <Curva cor="fill-azul-nevoa" />
-      <section className="bg-azul-nevoa py-14 md:py-20">
+      {/* 7. Conteúdo que ensina */}
+      <section className="bg-azul-nevoa py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
             <TituloSecao
               rotulo="Conteúdo que ensina"
-              titulo="Para entender melhor"
+              titulo={
+                <>
+                  Para <em>entender</em> melhor
+                </>
+              }
               texto="Artigos em linguagem simples, com as referências científicas de cada tema."
               corRotulo="text-azul-profundo"
+              corTitulo="text-azul-profundo"
               className="!mb-0"
             />
             <LinkTexto to="/blog" className="text-azul-profundo shrink-0">Ver todos os artigos</LinkTexto>
@@ -178,16 +388,19 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
-      <Curva cor="fill-azul-nevoa" invertida />
 
-      {/* 6. Chamada final */}
-      <section className="py-14 md:py-20">
+      {/* 8. Chamada final */}
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="tex-veludo rounded-[32px] text-aveia px-6 py-12 md:px-14 md:py-16 text-center relative overflow-hidden">
-            <Logo size={300} strokeWidth={1.4} title="" className="absolute -right-16 -top-10 text-aveia/10 hidden md:block" />
-            <h2 className="text-[32px] md:text-[44px] leading-tight text-aveia mb-4 relative">Vamos conversar?</h2>
-            <p className="text-xl text-aveia/85 mb-8 relative">Me chama no WhatsApp e tire suas dúvidas antes de agendar.</p>
-            <BotaoWhatsApp placement="home_cta_final" tom="claro" grande className="relative" />
+          <div className="tex-veludo rounded-[36px] text-aveia px-6 py-16 md:px-16 md:py-24 relative overflow-hidden grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+            <Logo size={420} strokeWidth={1} title="" className="absolute -right-24 -top-20 text-aveia/[0.08] hidden md:block" />
+            <h2 className="text-[40px] md:text-[64px] leading-[1.02] text-aveia relative">
+              Vamos <em>conversar</em>?
+            </h2>
+            <div className="relative">
+              <p className="text-lg md:text-xl text-aveia/85 mb-8">Me chama no WhatsApp e tire suas dúvidas antes de agendar.</p>
+              <BotaoWhatsApp placement="home_cta_final" tom="claro" grande />
+            </div>
           </div>
         </div>
       </section>

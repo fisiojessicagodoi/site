@@ -139,17 +139,17 @@ const Services: React.FC = () => {
   return (
     <div>
       {/* Topo */}
-      <section className="tex-veludo text-aveia relative overflow-hidden">
+      <section className="tex-veludo text-aveia relative overflow-hidden pt-[96px] md:pt-[112px]">
         <Logo
           size={520}
           strokeWidth={1.2}
           className="absolute -right-24 -bottom-24 text-aveia/10 hidden md:block"
           title=""
         />
-        <div className="container mx-auto px-4 md:px-6 py-16 md:py-24 relative">
+        <div className="container mx-auto px-4 md:px-6 py-20 md:py-32 relative">
           <div className="max-w-3xl">
             <Rotulo className="text-vinho-rose mb-4">Fisioterapia pélvica · Consultório no Cambuí</Rotulo>
-            <h1 className="text-[38px] md:text-[54px] leading-[1.08] text-aveia mb-6">
+            <h1 className="text-[42px] md:text-[72px] leading-[1.0] text-aveia mb-6">
               Fisioterapia pélvica para mulheres, com acolhimento e ciência
             </h1>
             <p className="text-xl text-aveia/90 mb-8 max-w-2xl">
@@ -168,7 +168,7 @@ const Services: React.FC = () => {
       <Curva cor="fill-aveia" className="-mt-10 md:-mt-16 relative" />
 
       {/* Tratamentos */}
-      <section id="tratamentos" className="py-12 md:py-20 scroll-mt-28">
+      <section id="tratamentos" className="py-20 md:py-28 scroll-mt-28">
         <div className="container mx-auto px-4 md:px-6">
           <TituloSecao
             rotulo="Cuidado individualizado"
@@ -203,7 +203,7 @@ const Services: React.FC = () => {
 
       {/* Como funciona */}
       <Curva cor="fill-vinho-rose" />
-      <section className="bg-vinho-rose py-12 md:py-20">
+      <section className="bg-vinho-rose py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
           <TituloSecao rotulo="Minha abordagem" titulo="Como é o tratamento" corTitulo="text-vinho-noite" />
           <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -222,7 +222,7 @@ const Services: React.FC = () => {
       <Curva cor="fill-vinho-rose" invertida />
 
       {/* Perguntas */}
-      <section className="py-12 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
           <TituloSecao rotulo="Perguntas comuns" titulo="Perguntas frequentes" centro />
           <div className="max-w-3xl mx-auto space-y-4">

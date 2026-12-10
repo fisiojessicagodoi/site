@@ -1041,7 +1041,7 @@ const ArticleDetail: React.FC = () => {
               <ArrowLeft size={18} aria-hidden="true" /> Voltar para o blog
             </Link>
             <Rotulo className="text-azul-profundo mb-4">{article.category}</Rotulo>
-            <h1 className="text-[34px] md:text-[46px] leading-[1.12] text-cafe mb-5">{article.title}</h1>
+            <h1 className="text-[36px] md:text-[56px] leading-[1.05] text-cafe mb-5">{article.title}</h1>
             <p className="text-xl text-cafe-suave mb-6">{article.excerpt}</p>
             <div className="flex flex-wrap items-center text-[16px] text-cafe-suave gap-x-6 gap-y-2">
               <span className="flex items-center gap-2"><Calendar size={17} aria-hidden="true" />Publicado em {article.date}</span>
@@ -1158,7 +1158,7 @@ const ArticleDetail: React.FC = () => {
 
       {/* Relacionados */}
       <Curva cor="fill-azul-nevoa" />
-      <section className="py-14 md:py-20 bg-azul-nevoa">
+      <section className="py-20 md:py-32 bg-azul-nevoa">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           <h2 className="text-[30px] md:text-[34px] text-azul-profundo text-center mb-10">Continue lendo</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

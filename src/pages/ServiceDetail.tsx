@@ -221,8 +221,8 @@ const ServiceDetail: React.FC = () => {
 
   return (
     <div>
-      <section className="tex-veludo text-aveia">
-        <div className="container mx-auto px-4 md:px-6 py-12 md:py-20 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
+      <section className="tex-veludo text-aveia pt-[96px] md:pt-[112px]">
+        <div className="container mx-auto px-4 md:px-6 py-20 md:py-28 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
           <div>
             <Link
               to="/fisioterapia-pelvica"
@@ -231,7 +231,7 @@ const ServiceDetail: React.FC = () => {
               <ArrowLeft size={18} aria-hidden="true" /> Todos os tratamentos
             </Link>
             <Rotulo className="text-vinho-rose mb-4">Fisioterapia pélvica</Rotulo>
-            <h1 className="text-[36px] md:text-[50px] leading-[1.1] text-aveia mb-6">{service.title}</h1>
+            <h1 className="text-[38px] md:text-[64px] leading-[1.02] text-aveia mb-6">{service.title}</h1>
             <p className="text-xl text-aveia/90 mb-8 max-w-2xl">{service.description}</p>
             <BotaoWhatsApp placement="service_detail" tom="claro" grande />
           </div>
