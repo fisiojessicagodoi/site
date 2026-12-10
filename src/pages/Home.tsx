@@ -144,50 +144,48 @@ const Home: React.FC = () => {
             />
           </div>
         </div>
-        <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-[44%]">
+        <div className="hidden lg:block absolute right-0 top-[104px] bottom-0 w-[44%]">
           <img
             src={heroImg}
             alt="Jéssica Godoi, fisioterapeuta, sorrindo com livros de fisioterapia"
-            className="w-full h-full object-cover object-[42%_40%] rounded-bl-[260px]"
+            className="w-full h-full object-cover object-[42%_35%] rounded-bl-[260px] rounded-tl-[32px]"
             loading="eager"
           />
         </div>
       </section>
 
-      {/* 2. Sobre: faixa de fotos + texto + marcos */}
+      {/* 2. Sobre: uma foto + texto + marcos.
+          Quando chegarem as fotos novas, voltar com a faixa de fotos (array `galeria`). */}
       <section className="py-20 md:py-32" aria-label="Sobre">
-        <div className="faixa-fotos flex gap-4 md:gap-5 overflow-x-auto snap-x px-4 md:px-6 xl:px-[max(1.5rem,calc((100vw-1280px)/2+1.5rem))]" data-sem-revelar>
-          {galeria.map((f, i) => (
-            <img
-              key={i}
-              src={f.src}
-              alt={f.alt}
-              loading="lazy"
-              className="snap-start shrink-0 h-[280px] md:h-[380px] w-[230px] md:w-[400px] object-cover rounded-[22px]"
-            />
-          ))}
-        </div>
-        <div className="container mx-auto px-4 md:px-6 mt-16 md:mt-24 grid lg:grid-cols-[1.4fr_1fr] gap-14 lg:gap-24">
-          <div data-revelar>
-            <Rotulo className="text-vinho mb-6">Sobre</Rotulo>
-            <p className="font-serif text-[26px] md:text-[34px] leading-[1.3] text-cafe" style={{ fontWeight: 360 }}>
-              Sou a Jéssica Godoi. Uno <em>ciência</em>, escuta e um cuidado sem pressa. Cada atendimento é pensado para a sua história,
-              o seu corpo e o seu momento de vida.
-            </p>
-            <div className="mt-10">
-              <LinkTexto to="/sobre" className="text-vinho">Conhecer minha trajetória</LinkTexto>
+        <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20 items-center">
+          <img
+            src={galeria[0].src}
+            alt={galeria[0].alt}
+            loading="lazy"
+            className="w-full max-w-md mx-auto lg:mx-0 aspect-[4/5] object-cover object-top rounded-t-[999px] rounded-b-[28px]"
+          />
+          <div>
+            <div data-revelar>
+              <Rotulo className="text-vinho mb-6">Sobre</Rotulo>
+              <p className="font-serif text-[26px] md:text-[34px] leading-[1.3] text-cafe" style={{ fontWeight: 360 }}>
+                Sou a Jéssica Godoi. Uno <em>ciência</em>, escuta e um cuidado sem pressa. Cada atendimento é pensado para a sua
+                história, o seu corpo e o seu momento de vida.
+              </p>
+              <div className="mt-8">
+                <LinkTexto to="/sobre" className="text-vinho">Conhecer minha trajetória</LinkTexto>
+              </div>
             </div>
+            <dl className="grid sm:grid-cols-2 gap-8 mt-12">
+              <div className="border-t border-linha pt-6">
+                <dt className="font-serif italic text-[48px] md:text-[56px] leading-none text-vinho">2019</dt>
+                <dd className="mt-3 text-cafe-suave">ano em que comecei a pesquisar saúde da mulher, com publicações científicas</dd>
+              </div>
+              <div className="border-t border-linha pt-6">
+                <dt className="font-serif italic text-[48px] md:text-[56px] leading-none text-vinho">CAISM</dt>
+                <dd className="mt-3 text-cafe-suave">pós-graduação em Saúde da Mulher pela Unicamp, depois da graduação na UFSCar</dd>
+              </div>
+            </dl>
           </div>
-          <dl className="grid gap-10 content-start">
-            <div className="border-t border-linha pt-6">
-              <dt className="font-serif italic text-[52px] md:text-[64px] leading-none text-vinho">2019</dt>
-              <dd className="mt-3 text-cafe-suave">ano em que comecei a pesquisar saúde da mulher, com publicações científicas</dd>
-            </div>
-            <div className="border-t border-linha pt-6">
-              <dt className="font-serif italic text-[52px] md:text-[64px] leading-none text-vinho">CAISM</dt>
-              <dd className="mt-3 text-cafe-suave">pós-graduação em Saúde da Mulher pela Unicamp, depois da graduação na UFSCar</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
