@@ -3,6 +3,26 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/services"
+  to = "/fisioterapia-pelvica"
+  status = 301
+
+[[redirects]]
+  from = "/services/*"
+  to = "/fisioterapia-pelvica/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/sobre"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contato"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
