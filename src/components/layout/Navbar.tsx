@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Assinatura, WHATSAPP_URL, captureWhatsApp, useArea } from '../ui/brand';
 
-const navLinks = [
-  { name: 'Fisioterapia Pélvica', path: '/fisioterapia-pelvica' },
-  { name: 'Fisioterapia Geriátrica', path: '/fisioterapia-idoso' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Sobre', path: '/sobre' },
-  { name: 'Contato', path: '/contato' },
+const atendimentos = [
+  { name: 'Fisioterapia Pélvica', detalhe: 'Consultório no Cambuí', path: '/fisioterapia-pelvica', cor: 'text-vinho' },
+  { name: 'Fisioterapia Geriátrica (domiciliar)', detalhe: 'Em casa, no Cambuí e em Sousas', path: '/fisioterapia-idoso', cor: 'text-oliva-musgo' },
 ];
 
 /** Texto que "rola" para cima ao passar o mouse (duas cópias empilhadas). */
@@ -19,9 +16,13 @@ const TextoRola: React.FC<{ children: string }> = ({ children }) => (
   </span>
 );
 
+const estiloLink = 'text-[12.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors';
+
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [submenu, setSubmenu] = useState(false);
+  const fechar = useRef<number | undefined>(undefined);
   const location = useLocation();
   const area = useArea();
   const domiciliar = area === 'domiciliar';
@@ -35,6 +36,7 @@ const Navbar: React.FC = () => {
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setSubmenu(false);
   }, [location.pathname]);
 
   // Topo escuro (veludo) nessas páginas: no início o menu usa texto claro.
@@ -49,55 +51,112 @@ const Navbar: React.FC = () => {
       ? 'bg-oliva text-aveia hover:bg-oliva-musgo'
       : 'bg-vinho text-aveia hover:bg-vinho-noite';
   const solido = isScrolled || isMenuOpen;
+  const emAtendimento = topoEscuro;
+
+  const classeLink = ({ isActive }: { isActive: boolean }) =>
+    `${estiloLink} ${isActive ? `${corAtivo} underline decoration-1 underline-offset-[10px]` : corLink}`;
+
+  const abrirSub = () => {
+    window.clearTimeout(fechar.current);
+    setSubmenu(true);
+  };
+  const fecharSub = () => {
+    fechar.current = window.setTimeout(() => setSubmenu(false), 160);
+  };
 
   return (
     <header className={`fixed inset-x-0 z-50 px-3 md:px-5 transition-all duration-500 ${solido ? 'top-2' : 'top-2 md:top-4'}`}>
       <div
         className={`mx-auto max-w-[1320px] rounded-[26px] ${corTexto} transition-all duration-500 ${
-          solido
-            ? 'bg-azul-nevoa/85 backdrop-blur-md shadow-[0_10px_30px_rgba(47,74,94,0.14)] ring-1 ring-azul-sereno/50'
-            : 'bg-transparent'
+          solido ? 'bg-azul-nevoa/85 backdrop-blur-md shadow-[0_10px_30px_rgba(47,74,94,0.14)] ring-1 ring-azul-sereno/50' : 'bg-transparent'
         }`}
       >
-        <div className="flex items-center justify-between gap-4 pl-4 pr-2 md:pl-6 py-2">
-          <Link to="/" aria-label="Página inicial" className="shrink-0 min-h-[48px] flex items-center">
-            <Assinatura area={area} claro={claro} tamanho={38} />
-          </Link>
-
-          <nav className="hidden xl:flex items-center gap-7" aria-label="Principal">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                className={({ isActive }) =>
-                  `text-[12.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors ${
-                    isActive ? `${corAtivo} underline decoration-1 underline-offset-[10px]` : corLink
-                  }`
-                }
+        {/* Computador: links à esquerda, assinatura no centro, contato e botão à direita */}
+        <div className="hidden xl:grid grid-cols-[1fr_auto_1fr] items-center gap-6 pl-7 pr-2 py-2">
+          <nav className="flex items-center gap-9" aria-label="Principal">
+            <NavLink to="/" end className={classeLink}>
+              <TextoRola>Início</TextoRola>
+            </NavLink>
+            <div className="relative" onMouseEnter={abrirSub} onMouseLeave={fecharSub}>
+              <button
+                type="button"
+                className={`${estiloLink} inline-flex items-center gap-2 ${
+                  emAtendimento ? `${corAtivo} underline decoration-1 underline-offset-[10px]` : corLink
+                }`}
+                aria-expanded={submenu}
+                aria-haspopup="true"
+                onClick={() => setSubmenu((v) => !v)}
               >
-                <TextoRola>{link.name}</TextoRola>
-              </NavLink>
-            ))}
+                <TextoRola>Atendimentos</TextoRola>
+                <span className={`text-[10px] transition-transform duration-300 ${submenu ? 'rotate-180' : ''}`} aria-hidden="true">
+                  ▾
+                </span>
+              </button>
+              {submenu && (
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-5">
+                  <div className="w-[340px] rounded-[20px] bg-papel text-cafe ring-1 ring-linha shadow-[0_18px_40px_rgba(43,29,24,0.16)] p-2">
+                    {atendimentos.map((a) => (
+                      <Link
+                        key={a.path}
+                        to={a.path}
+                        className="group flex items-center justify-between gap-4 rounded-[14px] px-4 py-3.5 hover:bg-aveia transition-colors"
+                      >
+                        <span>
+                          <span className={`block font-serif text-[19px] leading-tight ${a.cor}`} style={{ fontWeight: 420 }}>
+                            {a.name}
+                          </span>
+                          <span className="block text-[14px] text-cafe-suave mt-1">{a.detalhe}</span>
+                        </span>
+                        <span className={`transition-transform group-hover:translate-x-1 ${a.cor}`} aria-hidden="true">
+                          →
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <NavLink to="/sobre" className={classeLink}>
+              <TextoRola>Sobre</TextoRola>
+            </NavLink>
+            <NavLink to="/blog" className={classeLink}>
+              <TextoRola>Blog</TextoRola>
+            </NavLink>
           </nav>
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`hidden xl:inline-flex items-center gap-3 rounded-full font-bold text-[12.5px] uppercase tracking-[0.18em] pl-6 pr-2 min-h-[46px] transition-colors ${botao}`}
-            onClick={() => captureWhatsApp('navbar_desktop')}
-          >
-            <TextoRola>Agendar consulta</TextoRola>
-            <span
-              className={`w-9 h-9 rounded-full flex items-center justify-center ${claro ? 'bg-vinho text-aveia' : 'bg-aveia/15 text-aveia'}`}
-              aria-hidden="true"
-            >
-              →
-            </span>
-          </a>
+          <Link to="/" aria-label="Página inicial" className="min-h-[48px] flex items-center justify-center">
+            <Assinatura area={area} claro={claro} tamanho={36} />
+          </Link>
 
+          <div className="flex items-center justify-end gap-8">
+            <NavLink to="/contato" className={classeLink}>
+              <TextoRola>Contato</TextoRola>
+            </NavLink>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-3 rounded-full ${estiloLink} pl-6 pr-2 min-h-[46px] ${botao}`}
+              onClick={() => captureWhatsApp('navbar_desktop')}
+            >
+              <TextoRola>Agendar</TextoRola>
+              <span
+                className={`w-9 h-9 rounded-full flex items-center justify-center tracking-normal ${claro ? 'bg-vinho text-aveia' : 'bg-aveia/15 text-aveia'}`}
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Celular e tablet */}
+        <div className="xl:hidden flex items-center justify-between gap-4 pl-4 pr-2 py-2">
+          <Link to="/" aria-label="Página inicial" className="shrink-0 min-h-[48px] flex items-center">
+            <Assinatura area={area} claro={claro} tamanho={36} />
+          </Link>
           <button
-            className={`xl:hidden w-12 h-12 rounded-full flex items-center justify-center ${claro ? 'text-aveia hover:bg-aveia/10' : 'text-vinho hover:bg-cafe/5'}`}
+            className={`w-12 h-12 rounded-full flex items-center justify-center ${claro ? 'text-aveia hover:bg-aveia/10' : 'text-vinho hover:bg-cafe/5'}`}
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={isMenuOpen}
@@ -109,17 +168,18 @@ const Navbar: React.FC = () => {
         {isMenuOpen && (
           <div className="xl:hidden px-3 pb-4 animate-fadeIn">
             <nav className="flex flex-col border-t border-azul-sereno/60 pt-3" aria-label="Menu">
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) => `px-4 py-3 rounded-2xl text-lg font-bold ${isActive ? 'bg-papel/70 text-vinho' : 'text-cafe'}`}
-              >
-                Início
-              </NavLink>
-              {navLinks.map((link) => (
+              {[
+                { name: 'Início', path: '/' },
+                { name: 'Fisioterapia Pélvica', path: '/fisioterapia-pelvica' },
+                { name: 'Fisioterapia Geriátrica (domiciliar)', path: '/fisioterapia-idoso' },
+                { name: 'Sobre', path: '/sobre' },
+                { name: 'Blog', path: '/blog' },
+                { name: 'Contato', path: '/contato' },
+              ].map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
+                  end={link.path === '/'}
                   className={({ isActive }) =>
                     `px-4 py-3 rounded-2xl text-lg font-bold ${isActive ? 'bg-papel/70 text-vinho' : 'text-cafe'}`
                   }
@@ -131,7 +191,9 @@ const Navbar: React.FC = () => {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-3 inline-flex items-center justify-center rounded-full font-bold min-h-[52px] px-6 ${domiciliar ? 'bg-oliva text-aveia' : 'bg-vinho text-aveia'}`}
+                className={`mt-3 inline-flex items-center justify-center rounded-full font-bold min-h-[52px] px-6 ${
+                  domiciliar ? 'bg-oliva text-aveia' : 'bg-vinho text-aveia'
+                }`}
                 onClick={() => captureWhatsApp('navbar_mobile')}
               >
                 Agendar pelo WhatsApp
