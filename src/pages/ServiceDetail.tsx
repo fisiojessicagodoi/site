@@ -152,7 +152,7 @@ const services = {
     'atendimento-domiciliar': {
       title: 'Fisioterapia Pélvica Domiciliar em Campinas',
       description: 'Atendimento no conforto da sua casa. Ideal para quem busca comodidade e privacidade. Atendimento em Campinas e região.',
-      longDescription: 'Levo o atendimento até você, ideal para quem busca comodidade e privacidade sem sair de casa. Realizo avaliações, tratamentos e orientações de forma segura e acolhedora, adaptando o atendimento ao ambiente da casa. Indicado para pacientes com mobilidade reduzida, pós-operatório, gestantes ou quem prefere o conforto do lar.',
+      longDescription: 'Levo o atendimento até você, ideal para quem busca comodidade e privacidade sem sair de casa. Realizo avaliações, tratamentos e orientações de forma segura e acolhedora, adaptando o atendimento ao ambiente da casa. Indicado para pacientes com mobilidade reduzida, pós-operatório, mulheres no pós-parto com o bebê ainda pequeno ou quem prefere o conforto do lar.',
       image: domicilioImg,
       benefits: [
         'Conforto e privacidade em casa',
@@ -165,7 +165,7 @@ const services = {
       faqs: [
         {
           question: 'Quem pode se beneficiar do atendimento em casa?',
-          answer: 'O atendimento domiciliar é ideal para pacientes com dificuldade de locomoção, pós-operatório, gestantes ou qualquer pessoa que prefira receber o cuidado em casa. Adapto o tratamento às suas necessidades específicas.'
+          answer: 'O atendimento domiciliar é ideal para pacientes com dificuldade de locomoção, pós-operatório, mulheres no pós-parto ou qualquer pessoa que prefira receber o cuidado em casa. Adapto o tratamento às suas necessidades específicas.'
         },
         {
           question: 'O que preciso preparar?',

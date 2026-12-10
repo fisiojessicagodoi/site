@@ -112,7 +112,7 @@ const About: React.FC = () => {
               <Rotulo className="text-vinho mb-3">Consultório · Cambuí</Rotulo>
               <h3 className="text-[28px] text-vinho-noite mb-3">Fisioterapia Pélvica</h3>
               <p className="text-cafe-suave mb-5">
-                Para mulheres que convivem com dor, incontinência, prolapso ou disfunções sexuais, e na gestação e no pós-parto. Um espaço
+                Para mulheres que convivem com dor, incontinência, prolapso ou disfunções sexuais, ou com sintomas pélvicos no pós-parto. Um espaço
                 seguro para falar sobre saúde íntima.
               </p>
               <span className="font-bold text-vinho underline underline-offset-[6px] decoration-2">Conhecer <span aria-hidden="true">→</span></span>

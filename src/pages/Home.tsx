@@ -64,7 +64,7 @@ const BotaoSeta: React.FC<{
 };
 
 const fases = [
-  { nome: 'Gestação e pós-parto', to: '/fisioterapia-pelvica', area: 'pelvica' },
+  { nome: 'Sintomas pélvicos no pós-parto', to: '/fisioterapia-pelvica', area: 'pelvica' },
   { nome: 'Escape de urina e intestino', to: '/fisioterapia-pelvica/incontinencia', area: 'pelvica' },
   { nome: 'Dor na relação e vaginismo', to: '/fisioterapia-pelvica/disfuncao-sexual', area: 'pelvica' },
   { nome: 'Prolapso pélvico', to: '/fisioterapia-pelvica/prolapso-pelvico', area: 'pelvica' },
