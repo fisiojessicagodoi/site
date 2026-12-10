@@ -93,7 +93,7 @@ export const BotaoWhatsApp: React.FC<WhatsAppProps> = ({
 
 /** Rótulo curto em caixa alta, espaçado. */
 export const Rotulo: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <p className={`rotulo ${className}`}>{children}</p>
+  <p className={`rotulo rotulo-colchete ${className}`}>{children}</p>
 );
 
 /** Foto com o topo em arco, ecoando o portal do símbolo. */
@@ -143,7 +143,7 @@ export const Assinatura: React.FC<{
       <Logo size={tamanho} className={corSimbolo} />
       <span className="flex flex-col leading-none">
         <span className={`font-serif font-semibold text-[22px] md:text-2xl ${corNome}`}>Jéssica Godoi</span>
-        <span className={`rotulo !text-[11px] !leading-4 mt-1 ${corArea}`}>{nomeDaArea[area]}</span>
+        <span className={`rotulo !text-[11px] !leading-[1.1] !tracking-[0.06em] -mt-[1px] ${corArea}`}>{nomeDaArea[area]}</span>
       </span>
     </span>
   );
@@ -152,17 +152,17 @@ export const Assinatura: React.FC<{
 /** Título de seção com rótulo opcional. */
 export const TituloSecao: React.FC<{
   rotulo?: string;
-  titulo: string;
+  titulo: React.ReactNode;
   texto?: string;
   centro?: boolean;
   corRotulo?: string;
   corTitulo?: string;
   className?: string;
 }> = ({ rotulo, titulo, texto, centro = false, corRotulo = 'text-vinho', corTitulo = 'text-cafe', className = '' }) => (
-  <div className={`mb-10 md:mb-12 ${centro ? 'text-center mx-auto' : ''} max-w-3xl ${className}`}>
-    {rotulo && <Rotulo className={`${corRotulo} mb-3`}>{rotulo}</Rotulo>}
-    <h2 className={`text-[30px] md:text-[38px] leading-tight ${corTitulo}`}>{titulo}</h2>
-    {texto && <p className="mt-4 text-lg text-cafe-suave">{texto}</p>}
+  <div className={`mb-12 md:mb-16 ${centro ? 'text-center mx-auto' : ''} max-w-3xl ${className}`}>
+    {rotulo && <Rotulo className={`${corRotulo} mb-5`}>{rotulo}</Rotulo>}
+    <h2 className={`text-[36px] md:text-[54px] leading-[1.04] ${corTitulo}`}>{titulo}</h2>
+    {texto && <p className="mt-6 text-lg md:text-xl text-cafe-suave max-w-2xl">{texto}</p>}
   </div>
 );
 
@@ -193,4 +193,41 @@ export const usePageTitle = (titulo: string, descricao?: string) => {
       meta.setAttribute('content', descricao);
     }
   }, [titulo, descricao]);
+};
+
+/** Revela blocos ao rolar a página. Roda só no navegador; sem JS, tudo aparece normalmente. */
+export const useRevelar = (chave: string) => {
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const seletor = [
+      'main section:not(:first-child) h2',
+      'main section:not(:first-child) .rotulo',
+      'main section:not(:first-child) h2 + p',
+      'main [data-revelar]',
+      'main section:not(:first-child) .grid > *',
+      'main section:not(:first-child) ol > li',
+    ].join(',');
+    const els = Array.from(document.querySelectorAll<HTMLElement>(seletor)).filter(
+      (el) => !el.closest('[data-sem-revelar]') && el.getBoundingClientRect().top > window.innerHeight * 0.9
+    );
+    els.forEach((el) => {
+      const irmaos = el.parentElement ? Array.from(el.parentElement.children) : [];
+      const i = Math.min(irmaos.indexOf(el), 5);
+      el.style.transitionDelay = i > 0 ? `${i * 90}ms` : '';
+      el.classList.add('revelar');
+    });
+    const obs = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visivel');
+            obs.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [chave]);
 };

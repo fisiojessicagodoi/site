@@ -32,7 +32,7 @@ const Contact: React.FC = () => {
       <section className="container mx-auto px-4 md:px-6 pt-8 pb-10 md:pt-14 md:pb-14">
         <div className="max-w-3xl">
           <Rotulo className="text-vinho mb-4">Contato</Rotulo>
-          <h1 className="text-[40px] md:text-[54px] leading-[1.08] text-vinho-noite mb-5">Vamos conversar?</h1>
+          <h1 className="text-[42px] md:text-[72px] leading-[1.0] text-vinho-noite mb-5">Vamos conversar?</h1>
           <p className="text-xl text-cafe-suave mb-8">
             O jeito mais rápido de falar comigo é pelo WhatsApp. Conte o que você está sentindo ou tire suas dúvidas antes de agendar.
           </p>

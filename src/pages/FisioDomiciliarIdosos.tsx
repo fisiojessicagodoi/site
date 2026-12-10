@@ -11,7 +11,7 @@ import { Home, ShieldCheck, Activity, Users, ClipboardList, Footprints, Lightbul
 */
 
 const Titulo = ({ children, centro = false }) => (
-  <h2 className={`text-[30px] md:text-[38px] font-semibold text-oliva-musgo leading-tight mb-4 ${centro ? "text-center" : ""}`}>{children}</h2>
+  <h2 className={`text-[36px] md:text-[54px] text-oliva-musgo leading-[1.04] mb-6 ${centro ? "text-center" : ""}`}>{children}</h2>
 );
 
 const Indicacao = ({ icon: Icon, children }) => (
@@ -61,11 +61,11 @@ export default function FisioDomiciliarIdosos() {
     <div className="text-cafe">
 
       {/* 1. TOPO: texto + foto em arco */}
-      <section className="tex-veludo-oliva text-aveia pt-12 pb-16 md:pt-16 md:pb-24">
+      <section className="tex-veludo-oliva text-aveia pt-[140px] pb-16 md:pt-[170px] md:pb-24">
         <div className="max-w-6xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <Rotulo className="text-oliva-clara mb-4">Fisioterapia geriátrica domiciliar · Cambuí e Sousas</Rotulo>
-            <h1 className="text-4xl md:text-6xl font-semibold leading-[1.05] mb-6 text-aveia">Fisioterapia no conforto de casa</h1>
+            <h1 className="text-[42px] md:text-[72px] leading-[1.0] mb-6 text-aveia">Fisioterapia no conforto de casa</h1>
             <p className="text-xl leading-relaxed text-aveia mb-8 max-w-xl">
               Fisioterapia geriátrica em casa, com avaliação completa e um plano feito para a sua rotina e a sua casa, ou de quem você cuida.
             </p>
@@ -196,7 +196,7 @@ export default function FisioDomiciliarIdosos() {
       <section className="max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-20 grid md:grid-cols-5 gap-10 items-center">
         <div className="md:col-span-3">
           <Rotulo className="text-vinho mb-3">Quem cuida</Rotulo>
-          <h2 className="text-3xl md:text-4xl font-semibold text-oliva-musgo leading-tight">Jéssica Godoi</h2>
+          <h2 className="text-3xl md:text-4xl text-oliva-musgo leading-tight">Jéssica Godoi</h2>
           <div className="w-14 h-[3px] rounded bg-vinho my-5" aria-hidden="true"></div>
           <p className="text-lg leading-relaxed mb-6">
             Sou fisioterapeuta, pós-graduada em Saúde da Mulher pela Unicamp, e atuo na fisioterapia geriátrica. Faço atendimentos domiciliares com acolhimento, escuta e respeito ao tempo e às necessidades de cada pessoa.
@@ -229,7 +229,7 @@ export default function FisioDomiciliarIdosos() {
       <Curva cor="fill-oliva" />
       <section className="tex-veludo-oliva text-aveia -mt-px">
         <div className="max-w-3xl mx-auto px-4 md:px-6 py-16 md:py-20 text-center">
-          <h2 className="text-3xl md:text-4xl font-semibold leading-tight mb-4 text-aveia">Vamos conversar?</h2>
+          <h2 className="text-3xl md:text-4xl leading-tight mb-4 text-aveia">Vamos conversar?</h2>
           <p className="text-xl leading-relaxed text-oliva-clara mb-8">Me conte o que está acontecendo, com você ou com alguém da sua família, e eu explico como posso ajudar.</p>
           <BotaoWhatsApp placement="idosos_cta_final" tom="claro" grande evento="whatsapp" className="!text-oliva-musgo">
             <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp

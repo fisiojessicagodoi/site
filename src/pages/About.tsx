@@ -81,7 +81,7 @@ const About: React.FC = () => {
       <section className="container mx-auto px-4 md:px-6 pt-8 pb-12 md:pt-14 md:pb-20 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
         <div>
           <Rotulo className="text-vinho mb-4">Sobre mim</Rotulo>
-          <h1 className="text-[40px] md:text-[54px] leading-[1.08] text-vinho-noite mb-6">
+          <h1 className="text-[42px] md:text-[72px] leading-[1.0] text-vinho-noite mb-6">
             Olá, eu sou a Jéssica.
           </h1>
           <p className="text-xl text-cafe-suave mb-5">
@@ -112,7 +112,7 @@ const About: React.FC = () => {
               <Rotulo className="text-vinho mb-3">Consultório · Cambuí</Rotulo>
               <h3 className="text-[28px] text-vinho-noite mb-3">Fisioterapia Pélvica</h3>
               <p className="text-cafe-suave mb-5">
-                Para mulheres que convivem com dor, incontinência, prolapso ou disfunções sexuais, e na gestação e no pós-parto. Um espaço
+                Para mulheres que convivem com dor, incontinência, prolapso ou disfunções sexuais, ou com sintomas pélvicos no pós-parto. Um espaço
                 seguro para falar sobre saúde íntima.
               </p>
               <span className="font-bold text-vinho underline underline-offset-[6px] decoration-2">Conhecer <span aria-hidden="true">→</span></span>
@@ -132,7 +132,7 @@ const About: React.FC = () => {
 
       {/* Formação */}
       <Curva cor="fill-papel" />
-      <section className="bg-papel py-12 md:py-20">
+      <section className="bg-papel py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6 grid lg:grid-cols-[1fr_1.3fr] gap-12 items-center">
           <div className="max-w-sm w-full mx-auto px-3 order-2 lg:order-1">
             <FotoArco src={jessicaLivrosImg} alt="Jéssica Godoi com livros de fisioterapia" className="aspect-square" moldura="bg-azul-nevoa" />
@@ -155,7 +155,7 @@ const About: React.FC = () => {
       <Curva cor="fill-papel" invertida />
 
       {/* Publicações */}
-      <section className="py-12 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
           <TituloSecao
             rotulo="Produção científica"
