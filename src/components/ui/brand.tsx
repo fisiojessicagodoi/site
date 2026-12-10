@@ -30,7 +30,7 @@ export const useArea = (): Area => {
 export const nomeDaArea: Record<Area, string> = {
   marca: 'Fisioterapia',
   pelvica: 'Fisioterapia Pélvica',
-  domiciliar: 'Fisioterapia Domiciliar',
+  domiciliar: 'Fisioterapia Geriátrica',
   conteudo: 'Fisioterapia',
 };
 
