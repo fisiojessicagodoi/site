@@ -18,6 +18,28 @@
     letter-spacing: -0.01em;
   }
 
+  /* Títulos grandes: Fraunces leve, em escala de revista */
+  h1, h2 {
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144, 'SOFT' 60;
+    letter-spacing: -0.022em;
+  }
+
+  h1 em, h2 em {
+    font-style: italic;
+    font-weight: 340;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  main h1 {
+    animation: tituloSobe 1s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  @keyframes tituloSobe {
+    from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); }
+  }
+
   ::selection {
     background: #EAD6D3;
     color: #3E0F17;
@@ -51,6 +73,51 @@
     @apply font-sans font-bold uppercase text-[13px] leading-5;
     letter-spacing: 0.3em;
   }
+  /* Rótulo editorial entre colchetes: [ SOBRE ] */
+  .rotulo-colchete::before { content: '[\00a0\00a0'; letter-spacing: 0; font-weight: 400; }
+  .rotulo-colchete::after { content: '\00a0\00a0]'; letter-spacing: 0; font-weight: 400; }
+
+  /* Link do menu que "rola" ao passar o mouse */
+  .link-rola {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    line-height: 1.4;
+  }
+  .link-rola > span {
+    display: block;
+    transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+  }
+  .link-rola > span + span {
+    position: absolute;
+    inset: 0;
+    transform: translateY(105%);
+  }
+  .link-rola:hover > span:first-child { transform: translateY(-105%); }
+  .link-rola:hover > span + span { transform: translateY(0); }
+
+  /* Revelação ao rolar (ativada pelo Layout depois que a página carrega) */
+  .revelar {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+  }
+  .revelar.visivel {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Faixa de fotos que rola de lado */
+  .faixa-fotos {
+    scrollbar-width: none;
+  }
+  .faixa-fotos::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main h1 { animation: none; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .link-rola > span { transition: none; }
 }
 
 /* Texto longo (artigos e páginas de serviço) */
